@@ -165,8 +165,8 @@ const trailPhotos: PhotoItem[] = [
       </p>
     </NoteBox>
     <a class="btn btn-normal btn-spaced" href={`?randonnee=${amistadWildCrossing.slug}#reserver`}>Book this trail</a>
-    {amistadMaps.map((map) => (
-      <div class="wide-photo">
+    {amistadMaps.map((map, i) => (
+      <div class="wide-photo" id={i === 0 ? 'amistad-map' : undefined}>
         <Image src={map.image} alt={map.alt} widths={[480, 900, 1600, 2000]} sizes="100vw" />
       </div>
     ))}

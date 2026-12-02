@@ -735,6 +735,7 @@ section {
 /* Anchored sections (e.g. /shop/#teas) and article chapters land below the
    sticky nav instead of underneath it. */
 section[id],
+.wide-photo[id],
 .prose :is(h2, h3)[id] {
   scroll-margin-top: var(--nav-h);
 }
@@ -1549,6 +1550,12 @@ a.text-card:hover .card-cta {
 .prose .gallery,
 .prose .photo-grid {
   margin: var(--space-4) 0;
+}
+
+/* A link that has to stand out from the surrounding text. */
+.prose a.link-green {
+  color: #4a7c34;
+  font-weight: 500;
 }
 
 .prose .note-box {
