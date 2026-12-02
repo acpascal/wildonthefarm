@@ -1038,6 +1038,7 @@ section > .container:has(> p.display) > :is(.section-label, .lede, p) {
   background: #e3efdc;
   border-left-color: var(--green-soft);
   margin-top: -1cm;
+  margin-bottom: var(--space-5);
 }
 
 .note-box-important strong {
