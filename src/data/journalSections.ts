@@ -1,4 +1,4 @@
-import { defaultLocale, type Locale } from '../i18n/ui';
+import { defaultLocale, type JournalLocale as Locale } from '../i18n/ui';
 
 // =============================================================================
 // THE JOURNAL'S SECTIONS — the one place a section is declared.
@@ -10,8 +10,8 @@ import { defaultLocale, type Locale } from '../i18n/ui';
 //      each language.
 //   3. Put `section: <key>` in the frontmatter of the articles that belong
 //      to it.
-// Everything else follows from this file: the section's page in all four
-// languages, its entry in the Journal nav menu, the language switcher, the
+// Everything else follows from this file: the section's page in each Journal
+// language, its entry in the Journal nav menu, the language switcher, the
 // sitemap, the "See all" link on the journal index, the footer link on each
 // article, and the list of values `section:` accepts in content.config.ts.
 // =============================================================================

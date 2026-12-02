@@ -1,0 +1,137 @@
+---
+import { getImage, Image } from 'astro:assets';
+import PageLayout from '../../layouts/PageLayout.astro';
+import PhotoHero from '../../components/PhotoHero.astro';
+import Section from '../../components/Section.astro';
+import Split from '../../components/Split.astro';
+import PhotoGrid from '../../components/PhotoGrid.astro';
+import { img } from '../../lib/images';
+
+const heroImage = img('stay/hero_balcony_view.jpg');
+const ogImage = await getImage({ src: heroImage, width: 1200, format: 'webp' });
+
+const ownerHouseBanner = img('farm/overview_1.jpg');
+const ownerHousePhotos = [
+  { image: img('owner-house/living_room.jpg'), alt: 'Wohnraum und Küche im Haus des Besitzers' },
+  { image: img('owner-house/kitchen_stairs.jpg'), alt: 'Handgefertigte Treppe im Haus des Besitzers' },
+  { image: img('owner-house/office_loft.jpg'), alt: 'Arbeitsplatz auf der Galerie unter den Dachbalken' },
+  { image: img('owner-house/bedroom_loft.jpg'), alt: 'Schlafgalerie im Haus des Besitzers' },
+  { image: img('owner-house/attic_corridor.jpg'), alt: 'Flur im Obergeschoss unter dem Gründach' },
+  { image: img('owner-house/bathroom.jpg'), alt: 'Bad mit Steinfliesen im Haus des Besitzers' },
+];
+
+const cabins = [
+  {
+    slug: 'de/huette-1',
+    label: 'Hütte Quetzal',
+    heading: 'Am tiefsten im Nebel.',
+    description:
+      'Die geschützteste der drei, von Bambus und Wald umhüllt, mit einem Bad, das ganz mit handbemalten Blattfliesen ausgekleidet ist.',
+    image: img('stay/hero_cabin_exterior.jpg'),
+  },
+  {
+    slug: 'de/huette-2',
+    label: 'Hütte Kolibri',
+    heading: 'Über dem Tal schwebend.',
+    description:
+      'Auf Stelzen am Rand des Hangs, mit dem weitesten Blick des Anwesens — das Chiriquí-Tal und der Volcán Barú.',
+    image: img('cabin2/hero.jpg'),
+  },
+  {
+    slug: 'de/huette-3',
+    label: 'Hütte Jaguar',
+    heading: 'Die kunstvollste der drei.',
+    description:
+      'Ein einzigartiges Versailles-Parkett mit Einlagen aus verschiedenen Hölzern, dazu ein Bad mit herrlichen handgefertigten Keramikfliesen.',
+    image: img('cabin3/hero.jpg'),
+  },
+];
+
+const amenities = [
+  'Eigenes Bad',
+  'Hochwertige Betten',
+  'Private Terrasse',
+  'Gründach',
+  'Solarstrom',
+  'Quellwasser',
+  'Bewusst kein WLAN und kein Fernseher in der Hütte',
+  'WLAN in den Gemeinschaftsbereichen',
+];
+---
+
+<PageLayout locale="de"
+  title="Die Lodge | Wild on the Farm, Boquete Cloud Forest Lodge"
+  description="Drei handgefertigte Hütten im Nebelwald von Boquete, Panama — Urlaub auf der Biofarm mit Gründächern, privaten Terrassen und Blick auf den Nationalpark Amistad."
+  path="/de/lodge/"
+  image={ogImage.src}
+  pullIntro="Diese Architektur habe ich mit einem Anliegen vor allem anderen entworfen: jedes Gebäude in die Landschaft einzufügen. Doch erst die Jahre in traditionellen Behausungen haben mich gelehrt, dass ein Gründach nicht nur schön ist — es schützt auch vor Wind und Wetter und dämpft das Rauschen des Regens."
+>
+  <Fragment slot="hero">
+    <PhotoHero
+      image={heroImage}
+      alt="Blick vom Balkon einer Hütte über die Gründächer und das Chiriquí-Tal"
+      eyebrow="Die Lodge"
+    >
+      <span class="hero-line">Über dem Nebelwald schwebend,</span>
+      <span class="hero-line">das Paradies aus der Vogelperspektive.</span>
+    </PhotoHero>
+  </Fragment>
+
+  <Section label="In jeder Hütte" heading="Netzunabhängiger Komfort, ohne Abstriche.">
+    <div class="amenity-list">
+      {amenities.map((item) => <span>{item}</span>)}
+    </div>
+    {
+      cabins.map((cabin, i) => (
+        <Split divider reverse={i === 1}>
+          <a href={`/${cabin.slug}/`} class="split-photo">
+            <Image
+              src={cabin.image}
+              alt={`${cabin.label} von außen bei Wild on the Farm`}
+              widths={[400, 700, 1000]}
+              sizes="(min-width: 860px) 50vw, 100vw"
+              loading="lazy"
+            />
+          </a>
+          <div>
+            <div class="section-label">{cabin.label}</div>
+            <h2 class="lede">{cabin.heading}</h2>
+            <p>{cabin.description}</p>
+            <a href={`/${cabin.slug}/`} class="btn btn-spaced">
+              {cabin.label} ansehen
+            </a>
+          </div>
+        </Split>
+      ))
+    }
+  </Section>
+
+  <Section label="Eine seltene Zugabe" heading="Das Haus des Besitzers">
+    <div class="wide-photo">
+      <Image
+        src={ownerHouseBanner}
+        alt="Überblick über Wild on the Farm mit dem Haus des Besitzers"
+        widths={[480, 900, 1600, 2000]}
+        sizes="100vw"
+        loading="lazy"
+      />
+    </div>
+    <p>
+      Aus sieben Tropenhölzern gebaut und ohne einen einzigen Nagel errichtet, nach den alten
+      Techniken der französischen Compagnons du Devoir: Dieses kleine, aber äußerst komfortable
+      Haus — versteckt in diesem abgelegenen Winkel — ist ein kleines Meisterwerk. Oder wie es
+      ein amerikanischer Besucher ausdrückte: die Hütte eines Milliardärs!!
+    </p>
+    <PhotoGrid items={ownerHousePhotos} groupId="owner-house" />
+  </Section>
+
+  <Fragment slot="footer">
+    <div class="section-label">Noch unentschlossen?</div>
+    <h2>Erzählen Sie uns, wie Sie Ihre Tage verbringen möchten.</h2>
+    <p>Schreiben Sie uns, und wir helfen Ihnen, die passende Hütte für Ihren Aufenthalt zu wählen.</p>
+    <div class="contact-list">
+      <a href="/de/farm/">Zurück zur Farm →</a>
+      <a href="/de/kueche/">Die Küche →</a>
+    </div>
+  </Fragment>
+</PageLayout>

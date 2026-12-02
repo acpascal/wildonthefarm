@@ -1,0 +1,106 @@
+---
+import { getImage } from 'astro:assets';
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import CardGrid from '../../components/CardGrid.astro';
+import TextCard from '../../components/TextCard.astro';
+import { img } from '../../lib/images';
+
+const heroImage = img('farm/property_overview.jpg');
+const ogImage = await getImage({ src: heroImage, width: 1200, format: 'webp' });
+---
+
+<PageLayout locale="de"
+  title="Häufige Fragen | Wild on the Farm, Boquete Cloud Forest Lodge"
+  description="Antworten auf häufige Fragen zum Aufenthalt bei Wild on the Farm, Boquete Cloud Forest Lodge."
+  path="/de/faq/"
+  image={ogImage.src}
+  pullIntro="Alles, was Gäste vor der Anreise meistens fragen — und was hier nicht steht, beantworten wir Ihnen gern direkt."
+>
+  <Fragment slot="hero">
+    <PageHero image={heroImage} alt="Luftaufnahme der Farm" eyebrow="Ihren Aufenthalt planen">
+      Fragen und Antworten.
+    </PageHero>
+  </Fragment>
+
+  <Section label="Häufige Fragen" heading="Bevor Sie buchen.">
+    <CardGrid cols={2}>
+      <TextCard lite title="Wie komme ich zur Farm?">
+        <p>Der letzte Kilometer der Straße ist sehr steil und erfordert ein Allradfahrzeug. Wenn Sie mit einem normalen Auto kommen, parken Sie unten, und wir holen Sie ab. Wenn Sie zu Fuß ankommen, holen wir Sie ab und bringen Sie am Ende Ihres Aufenthalts zurück nach Boquete (5 km entfernt). Möchten Sie während Ihres Aufenthalts nach Boquete, können Sie für 25 $ ein 4x4-Taxi buchen — oder Sie fahren kostenlos mit, wenn wir selbst in die Stadt fahren. Reisen Sie von weiter her an? Lesen Sie unseren ausführlichen Ratgeber zur{' '}
+          <a href="/journal/boquete-travel-guide/">Anreise nach Boquete von Panama-Stadt (Englisch)</a>.</p>
+      </TextCard>
+      <TextCard lite title="Gibt es WLAN?">
+        <p>In den Hütten gibt es bewusst weder WLAN noch Fernseher — die Stille gehört zum Erlebnis. In den Gemeinschaftsbereichen steht WLAN für alle bereit, die sich bei der Außenwelt melden müssen.</p>
+      </TextCard>
+    </CardGrid>
+
+    <div class="max-prose">
+      <TextCard lite title="Und der Strom — darf ich einen Föhn mitbringen?">
+        <p>Wir sind vollständig netzunabhängig und erzeugen unseren eigenen Solarstrom, deshalb sind stromfressende Heizgeräte wie Föhne nicht erlaubt. Ansonsten mangelt es nicht an Strom — wir bitten nur jeden Gast, nur die Lampen zu nutzen, die er braucht, Ungenutztes auszuschalten und beim Gehen an das Licht im Bad zu denken.</p>
+      </TextCard>
+    </div>
+
+    <CardGrid cols={2}>
+      <TextCard lite title="Wie ist das Wetter?">
+        <p>Angenehm, dank der Höhe — Sie entkommen der schweren, drückenden Hitze der tieferen Lagen. Packen Sie eine Fleecejacke, eine leichte Regenjacke und, wenn Sie die Wege gehen möchten, Wanderschuhe ein.</p>
+      </TextCard>
+      <TextCard lite title="Sehe ich sicher den Quetzal oder den Jaguar?">
+        <p>Die beste Zeit zur Vogelbeobachtung — und besonders für den Quetzal — liegt zwischen dem 15. März und dem 15. Mai, wenn die meisten Vögel nisten und die Quetzale in der Gegend zahlreich sind. Außerhalb dieses Zeitraums sind Sichtungen weiterhin möglich, nur weniger verlässlich. Seltene Begegnungen wie die mit dem Jaguar sind wirklich selten, selbst hier — dies ist ein lebendiger Nebelwald, kein Zoo.</p>
+      </TextCard>
+    </CardGrid>
+
+    <CardGrid cols={2}>
+      <TextCard lite title="Brauche ich zum Wandern einen Guide?">
+        <p>Manche Abschnitte kann man ohne Guide gehen, wenn man erfahren ist und sich selbst zurechtfindet. Für Touren von mehr als 3 Stunden in den Nebelwald raten wir dringend zu einem Guide — die Pfade ab der Farm sind schwach erkennbar und abgelegen —, doch erfahrene Wanderer, die ihre Unabhängigkeit schätzen, dürfen auch ohne los. Alle Wanderer unterschreiben vorher einen Haftungsausschluss, und Gäste sollten eine eigene Reise- oder Unfallversicherung haben.</p>
+      </TextCard>
+      <TextCard lite title="Gehen Sie auf besondere Ernährung ein?">
+        <p>Sagen Sie uns bei der Buchung einfach, ob Sie eine besondere Ernährung oder Allergien haben, und wir planen die Mahlzeiten entsprechend.</p>
+      </TextCard>
+    </CardGrid>
+
+    <CardGrid cols={2}>
+      <TextCard lite title="Wie sind die Mahlzeiten?">
+        <p>Das Frühstück ist inbegriffen und in der Regel reichhaltig, serviert zwischen 8 und 9 Uhr. Das Abendessen kann jeden Abend vorbestellt werden — zwei Vorspeisen, ein Hauptgericht und ein Dessert. Unser Brot backen wir selbst.</p>
+      </TextCard>
+      <TextCard lite title="Sind Haustiere willkommen?">
+        <p>Leider nehmen wir keine Haustiere auf. Auf der Farm leben Tiere, und fremde Tiere bedeuten für sie großen Stress.</p>
+      </TextCard>
+    </CardGrid>
+
+    <CardGrid cols={2}>
+      <TextCard lite title="Sind Kinder willkommen?">
+        <p>Aus Sicherheitsgründen nehmen wir keine Kinder unter 12 Jahren auf, und in den Hütten gibt es keine Zusatzbetten.</p>
+      </TextCard>
+      <TextCard lite title="Wie sind die Stornierungsbedingungen?">
+        <p>Kostenlose Stornierung bis 1 Monat vor Anreise. Von 1 Monat bis 15 Tage vorher werden 50 % erstattet, von 15 Tagen bis 1 Woche vorher 25 %. Innerhalb der letzten Woche vor der Anreise ist eine Erstattung nicht möglich.</p>
+      </TextCard>
+    </CardGrid>
+
+    <CardGrid cols={2}>
+      <TextCard lite title="Wie buche ich?">
+        <p>Melden Sie sich direkt per WhatsApp oder E-Mail — nennen Sie uns Ihre Daten und was Sie erleben möchten, und wir helfen Ihnen, die passende Hütte zu wählen und den Aufenthalt zu planen.</p>
+      </TextCard>
+      <TextCard lite title="Welche Zahlungsarten akzeptieren Sie?">
+        <p>Wir akzeptieren Banküberweisung, PayPal, Kreditkarte und Bargeld. <a href="/de/reservieren/">Aufenthalt reservieren →</a></p>
+      </TextCard>
+    </CardGrid>
+
+    <div class="max-prose">
+      <TextCard lite title="Welche Apps empfehlen Sie?">
+        <p>Zur Vogelbeobachtung empfehlen wir, vor der Anreise die App Merlin Bird ID herunterzuladen (und zu aktualisieren) — sie hilft sehr beim Bestimmen. Wer Pflanzen und Blumen liebt, nimmt am besten auch eine Pflanzenbestimmungs-App mit, um dem, was ringsum wächst, einen Namen zu geben.</p>
+      </TextCard>
+    </div>
+  </Section>
+
+  <Fragment slot="footer">
+    <div class="section-label">Noch Fragen?</div>
+    <h2>Wir besprechen das gern mit Ihnen.</h2>
+    <p>Schreiben Sie uns direkt, und wir helfen Ihnen, Ihren Aufenthalt zu planen, was auch immer noch offen ist.</p>
+    <div class="contact-list">
+      <a href="/de/kontakt/">Kontakt aufnehmen →</a>
+      <a href="/de/preise-und-retreats/">Preise &amp; Retreats →</a>
+      <a href="/de/lodge/">Die Hütten ansehen →</a>
+    </div>
+  </Fragment>
+</PageLayout>

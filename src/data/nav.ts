@@ -1,5 +1,12 @@
 import type { Locale, UiKey } from '../i18n/ui';
-import { JOURNAL_SECTION_KEYS, journalSections } from './journalSections';
+import { JOURNAL_SECTION_KEYS, journalSections, type JournalSectionKey } from './journalSections';
+
+// The Journal isn't written in German yet: these label links to the English pages.
+const germanSectionLabels: Record<JournalSectionKey, string> = {
+  'what-we-grow': 'Bio-Garten (Englisch)',
+  'farm-notes': 'Boquete-Guide (Englisch)',
+  'travel-panama': 'Reisen in Panama (Englisch)',
+};
 
 export interface NavLink {
   /** UI-string key for the label. Omit only when `label` is given instead. */
@@ -54,7 +61,7 @@ export const navItems: NavItem[] = [
         const { copy } = journalSections[section];
         return {
           pageId: `journal-${section}`,
-          label: { en: copy.en.navLabel, es: copy.es.navLabel, fr: copy.fr.navLabel, ja: copy.ja.navLabel },
+          label: { en: copy.en.navLabel, es: copy.es.navLabel, fr: copy.fr.navLabel, de: germanSectionLabels[section], ja: copy.ja.navLabel },
         };
       }),
     ],

@@ -1,0 +1,68 @@
+---
+import LastMinuteNotice from '../../components/LastMinuteNotice.astro';
+import { getImage } from 'astro:assets';
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import CardGrid from '../../components/CardGrid.astro';
+import OverlayCard from '../../components/OverlayCard.astro';
+import { img } from '../../lib/images';
+import { pageHref } from '../../data/pageTranslations';
+
+const heroImage = img('farm/property_overview.jpg');
+const ogImage = await getImage({ src: heroImage, width: 1200, format: 'webp' });
+const faqHref = pageHref('faq', 'de');
+
+const cabinCards = [
+  { href: pageHref('cabin-1', 'de'), image: img('cabin1/hero.jpg'), label: 'Entdecken →', title: 'Hütte Quetzal' },
+  { href: pageHref('cabin-2', 'de'), image: img('cabin2/hero.jpg'), label: 'Entdecken →', title: 'Hütte Kolibri' },
+  { href: pageHref('cabin-3', 'de'), image: img('cabin3/hero_view_3.jpg'), label: 'Entdecken →', title: 'Hütte Jaguar' },
+];
+---
+
+<PageLayout locale="de"
+  title="Reservieren | Wild on the Farm, Boquete Cloud Forest Lodge"
+  description="Prüfen Sie die Verfügbarkeit und buchen Sie Ihren Aufenthalt direkt bei Wild on the Farm, oder planen Sie Ihren Besuch per WhatsApp oder E-Mail."
+  path="/de/reservieren/"
+  image={ogImage.src}
+  reserveLabel="Kontakt"
+  reserveHeading="Auf WhatsApp antworten wir schneller als per E-Mail."
+  reserveDescription=""
+>
+  <Fragment slot="hero">
+    <PageHero image={heroImage} alt="Luftaufnahme der Farm" eyebrow="Aufenthalt buchen">
+      Planen Sie Ihre Auszeit in den Wolken.
+    </PageHero>
+  </Fragment>
+
+  <Section heading="Verfügbarkeit prüfen und direkt buchen.">
+    <LastMinuteNotice locale="de" />
+    <div id="apartmentIframeAll">
+      <script is:inline type="text/javascript" src="https://login.smoobu.com/js/Settings/BookingToolIframe.js"></script>
+      <script is:inline>
+        BookingToolIframe.initialize({
+          url: 'https://login.smoobu.com/de/booking-tool/iframe/1880246',
+          baseUrl: 'https://login.smoobu.com',
+          target: '#apartmentIframeAll',
+        });
+      </script>
+    </div>
+  </Section>
+
+  <Section label="Welche Hütte" heading="Drei Hütten, jede mit eigenem Charakter.">
+    <CardGrid>
+      {cabinCards.map((c) => <OverlayCard {...c} />)}
+    </CardGrid>
+  </Section>
+
+  <Fragment slot="footer">
+    <div class="section-label">Schnellzugriff</div>
+    <h2>Mehr entdecken, bevor Sie buchen.</h2>
+    <div class="contact-list">
+      <a href={faqHref}>Häufige Fragen →</a>
+      <a href={pageHref('cabin-1', 'de')}>Hütte Quetzal →</a>
+      <a href={pageHref('cabin-2', 'de')}>Hütte Kolibri →</a>
+      <a href={pageHref('cabin-3', 'de')}>Hütte Jaguar →</a>
+    </div>
+  </Fragment>
+</PageLayout>

@@ -1,0 +1,385 @@
+---
+import { getImage } from 'astro:assets';
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import PhotoGrid from '../../components/PhotoGrid.astro';
+import CardGrid from '../../components/CardGrid.astro';
+import ImageTextCard from '../../components/ImageTextCard.astro';
+import TextCard from '../../components/TextCard.astro';
+import NoteBox from '../../components/NoteBox.astro';
+import { img } from '../../lib/images';
+
+const heroImage = img('hiking/gallery_05.jpg');
+const ogImage = await getImage({ src: heroImage, width: 1200, format: 'webp' });
+
+const trackPhotos = [
+  { image: img('wildlife/jaguar_track_terrace_1.jpg'), alt: 'Pfotenabdruck eines Jaguars auf den Terrassendielen' },
+  { image: img('wildlife/jaguar_track_terrace_2.jpg'), alt: 'Ein zweiter Pfotenabdruck eines Jaguars auf den Terrassendielen' },
+  { image: img('wildlife/jaguar_track_cabin1_1.jpg'), alt: 'Pfotenabdruck eines Jaguars im weichen Boden hinter der Hütte Quetzal' },
+  { image: img('wildlife/jaguar_track_cabin1_2.jpg'), alt: 'Ein zweiter Pfotenabdruck hinter der Hütte Quetzal' },
+];
+
+const primates = [
+  {
+    image: img('wildlife/mantled_howler_monkey.jpg'),
+    alt: 'Eine Mantelbrüllaffen-Mutter mit Jungtier, auf der Farm gesehen',
+    name: 'Mantelbrüllaffe',
+    latin: 'Alouatta palliata',
+    description:
+      'Ihr Gebrüll trägt in der Morgen- und Abenddämmerung kilometerweit durch das Kronendach — eine Revieransage, keine Drohung. Die Trupps ziehen langsam durch die Baumwipfel, fressen vor allem Blätter und ruhen zum Verdauen einen großen Teil des Tages. Diese Mutter mit ihrem Jungen wurde direkt auf der Farm gesichtet.',
+  },
+  {
+    image: img('wildlife/white_faced_capuchin.jpg'),
+    alt: 'Ein Weißschulter-Kapuzineraffe auf Nahrungssuche auf dem Gelände',
+    name: 'Weißschulter-Kapuzineraffe',
+    latin: 'Cebus capucinus',
+    description:
+      'Mit Abstand der neugierigste Affe der Farm — gesellig, laut und ständig auf der Suche nach Früchten, Insekten und gelegentlich kleinen Wirbeltieren. Die Gruppen sind matriarchalisch organisiert und entfernen sich selten weit von ihrem Kernrevier. Direkt auf dem Gelände fotografiert.',
+  },
+];
+
+const wildCats = [
+  {
+    image: img('wildlife/jaguar.jpg'),
+    alt: 'Ein Jaguarweibchen, in der Nähe der Farm fotografiert',
+    name: 'Jaguar',
+    latin: 'Panthera onca',
+    description:
+      'Die größte Katze Amerikas und der Spitzenjäger des Parks — Einzelgänger, vorwiegend nachtaktiv und auf riesige Reviere angewiesen, um Pekaris und Hirsche zu jagen. Sichtungen so nah an einer Hütte sind, wie Pascal bezeugen kann, selbst hier außerordentlich selten.',
+  },
+  {
+    image: img('wildlife/puma.jpg'),
+    alt: 'Ein Puma im Talamanca-Hochland',
+    name: 'Puma',
+    latin: 'Puma concolor',
+    description:
+      'Eine kraftvolle, anpassungsfähige Katze, die vom Tieflandwald bis in dieses Hochland vorkommt und allein in weiten Revieren jagt. Häufiger durch Spuren oder Kamerafallen nachgewiesen als direkt gesehen.',
+  },
+  {
+    image: img('wildlife/ocelot.jpg'),
+    alt: 'Ein Ozelot mit seinem rosettengemusterten Fell',
+    name: 'Ozelot',
+    latin: 'Leopardus pardalis',
+    description:
+      'Eine auffallende, mittelgroße Katze, die meist nachts am Waldboden jagt und Kleinsäugern, Vögeln und Reptilien gleichermaßen nachstellt. Ihr Rosettenmuster tarnt im gefleckten Licht hervorragend.',
+  },
+  {
+    image: img('wildlife/margay.jpg'),
+    alt: 'Ein Margay, eine der akrobatischsten kleinen Wildkatzen',
+    name: 'Langschwanzkatze (Margay)',
+    latin: 'Leopardus wiedii',
+    description:
+      'Die akrobatischste der kleinen Katzen: Ihre Fußgelenke lassen sich um fast 180 Grad drehen, sodass sie wie ein Eichhörnchen kopfüber den Stamm hinabklettert. Lebt fast ausschließlich in den Bäumen und ist nachtaktiv.',
+  },
+  {
+    image: img('wildlife/oncilla.jpg'),
+    alt: 'Eine schwarze (melanistische) Oncilla',
+    name: 'Ozelotkatze (Oncilla)',
+    latin: 'Leopardus tigrinus',
+    description:
+      'Eine der kleinsten Wildkatzen Amerikas, kaum größer als eine Hauskatze, die im Unterholz des Hochlandwaldes kleine Nager und Vögel jagt. In Nebelwaldpopulationen wie dieser ist eine ganz schwarze Farbform ungewöhnlich häufig — das abgebildete Tier ist eine davon.',
+  },
+  {
+    image: img('wildlife/jaguarundi.jpg'),
+    alt: 'Ein Jaguarundi, eine ungewöhnlich gebaute kleine Wildkatze',
+    name: 'Jaguarundi',
+    latin: 'Herpailurus yagouaroundi',
+    description:
+      'Eine ungewöhnlich gebaute Katze — langer Körper, kurze Beine, kleiner Kopf —, die man auf den ersten Blick oft für ein großes Wiesel hält. Anders als die meisten Katzen hier ist sie häufig tagsüber unterwegs.',
+  },
+];
+
+const herbivoresAndPeccaries = [
+  {
+    image: img('wildlife/tapir.jpg'),
+    alt: 'Ein Baird-Tapir, das größte Landsäugetier Mittelamerikas',
+    name: 'Mittelamerikanischer Tapir',
+    latin: 'Tapirus bairdii',
+    description:
+      'Das größte Landsäugetier Mittelamerikas, das mit seinem kurzen, beweglichen Rüssel Blätter und Früchte heranholt. Meist nachtaktiv und auf dichten, feuchten Wald mit Wasser zum Suhlen und Abkühlen angewiesen. Heute im gesamten Verbreitungsgebiet gefährdet.',
+  },
+  {
+    image: img('wildlife/coati.jpg'),
+    alt: 'Ein Weißrüssel-Nasenbär sucht im Falllaub nach Nahrung',
+    name: 'Weißrüssel-Nasenbär',
+    latin: 'Nasua narica',
+    description:
+      'Ein Verwandter des Waschbären, der tagsüber in lauten, lebhaften Gruppen von Weibchen und Jungtieren umherzieht und mit langer, beweglicher Schnauze im Laub schnüffelt. Erwachsene Männchen leben meist allein — eines der Säugetiere, denen man an Waldrändern und auf Feldern am häufigsten begegnet.',
+  },
+  {
+    image: img('wildlife/agouti.jpg'),
+    alt: 'Ein Mittelamerika-Aguti',
+    name: 'Mittelamerika-Aguti',
+    latin: 'Dasyprocta punctata',
+    description:
+      'Ein großes, langbeiniges, tagaktives Nagetier, das Samen und Nüsse als Vorrat vergräbt — viele davon holt es nie wieder, was es zu einem der wichtigsten Baumpflanzer des Waldes macht.',
+  },
+  {
+    image: img('wildlife/brocket_deer.jpg'),
+    alt: 'Ein Roter Spießhirsch im Unterholz',
+    name: 'Roter Spießhirsch',
+    latin: 'Mazama temama',
+    description:
+      'Ein kleiner, einzeln lebender Waldhirsch, der sich lieber leise durch dichtes Unterholz als über offenes Gelände bewegt und bei Gefahr erstarrt statt zu fliehen — weshalb man ihn selbst aus der Nähe leicht übersieht.',
+  },
+  {
+    image: img('wildlife/white_lipped_peccary.jpg'),
+    alt: 'Eine Herde Weißbartpekaris',
+    name: 'Weißbartpekari',
+    latin: 'Tayassu pecari',
+    description:
+      'Panamas geselligster Verwandter des Wildschweins, der in dichten Rotten von manchmal Dutzenden Tieren durch den Wald zieht und mit Zähneklappern und Grunzen ständig Kontakt hält.',
+  },
+  {
+    image: img('wildlife/collared_peccary.jpg'),
+    alt: 'Ein Halsbandpekari in der Nähe der Farm',
+    name: 'Halsbandpekari',
+    latin: 'Pecari tajacu',
+    description:
+      'Kleiner und weit anpassungsfähiger als sein weißbärtiger Vetter, in überschaubaren Familiengruppen unterwegs und auch an Feldrändern zu Hause — das Pekari, das man am ehesten bei den Hütten sieht.',
+  },
+];
+
+const slothsAndSmallMammals = [
+  {
+    image: img('wildlife/three_toed_sloth.jpg'),
+    alt: 'Ein Braunkehl-Dreifingerfaultier',
+    name: 'Braunkehl-Faultier',
+    latin: 'Bradypus variegatus',
+    description:
+      'Ein fast ausschließlich in den Bäumen lebender Blattfresser, der sich so langsam bewegt, dass Algen in seinem Fell wachsen. Etwa einmal pro Woche steigt es zu Boden, nur um sich zu entleeren — eines der seltsameren Rituale im Tierreich.',
+  },
+  {
+    image: img('wildlife/two_toed_sloth.jpg'),
+    alt: 'Ein Hoffmann-Zweifingerfaultier',
+    name: 'Hoffmann-Zweifingerfaultier',
+    latin: 'Choloepus hoffmanni',
+    description:
+      'Schneller und stärker nachtaktiv als sein dreifingriger Vetter, mit breiterem Speiseplan: Früchte, Blüten und gelegentlich sogar ein Insekt oder eine kleine Eidechse.',
+  },
+  {
+    image: img('wildlife/tamandua.jpg'),
+    alt: 'Ein Nördlicher Tamandua beim Klettern',
+    name: 'Nördlicher Tamandua',
+    latin: 'Tamandua mexicana',
+    description:
+      'Ein kletternder Ameisenbär, einzelgängerisch und meist nachtaktiv, der mit kräftigen, gebogenen Krallen Ameisen- und Termitennester aufreißt und die Beute mit langer, klebriger Zunge einsammelt.',
+  },
+  {
+    image: img('wildlife/alstons_mouse_opossum.jpg'),
+    alt: 'Eine Alston-Wollbeutelratte',
+    name: 'Alston-Wollbeutelratte',
+    latin: 'Marmosa alstoni',
+    description:
+      'Ein kleines nachtaktives Beuteltier, das in Baumhöhlen und dichtem Lianengewirr nistet und allein in der mittleren Baumschicht nach Nahrung sucht. Tagsüber kaum zu sehen — häufiger von Kamerafallen erfasst als zufällig angetroffen.',
+  },
+];
+
+const reptilesAndAmphibians = [
+  {
+    image: img('wildlife/la_lora.jpg'),
+    alt: 'La Lora, die Gestreifte Palmlanzenotter, auf dem Gelände fotografiert',
+    name: 'La Lora (Gestreifte Palmlanzenotter)',
+    latin: 'Bothriechis lateralis',
+    description:
+      'Die heimische Grubenotter des Hochlands, benannt nach ihrem papageiengrünen Kleid. Meist in den Bäumen, hoch über dem Boden im Laub zusammengerollt, kommt aber auch herunter — giftig, aber scheu und selten aus der Nähe anzutreffen.',
+  },
+  {
+    image: img('wildlife/bothriechis_nubestris.jpg'),
+    alt: 'Die Talamanca-Palmlanzenotter, auf dem Gelände fotografiert',
+    name: 'Talamanca-Palmlanzenotter',
+    latin: 'Bothriechis nubestris',
+    description:
+      'Eine erst vor Kurzem beschriebene Spezialistin des Nebelwaldes aus den höchsten, nebligsten Lagen der Talamanca-Kette. Klein, grün und baumbewohnend wie ihre Verwandten im Tiefland — Pascal hat eine auf dem Gelände fotografiert.',
+  },
+  {
+    image: img('wildlife/bothriechis_nigroadspersus_01.jpg'),
+    alt: 'Die Mittelamerikanische Wimpern-Lanzenotter, auf dem Gelände fotografiert',
+    name: 'Mittelamerikanische Wimpern-Lanzenotter',
+    latin: 'Bothriechis nigroadspersus',
+    description:
+      'Eine nahe Verwandte der bekannten Greifschwanz-Lanzenotter, erst 2024 bei einer taxonomischen Revision als eigene Art anerkannt. Grün-cremefarben gefleckt, regungslos auf Moos und Rinde zusammengerollt, ist sie dafür gebaut, völlig übersehen zu werden — bis man merkt, dass sie sich nicht bewegt hat. Direkt auf dem Gelände fotografiert.',
+  },
+  {
+    image: img('wildlife/bothriechis_nigroadspersus_02.jpg'),
+    alt: 'Ein zweites Foto dieser Lanzenotter auf dem Gelände',
+    name: 'Mittelamerikanische Wimpern-Lanzenotter',
+    latin: 'Bothriechis nigroadspersus',
+    description:
+      'Ein zweites Tier, im selben Waldstück fotografiert — grün-cremefarben gefleckt, regungslos auf Moos und Rinde zusammengerollt.',
+  },
+  {
+    image: img('wildlife/anole.jpg'),
+    alt: 'Ein Anolis mit aufgestellter Kehlfahne',
+    name: 'Anolis',
+    latin: 'Anolis spp.',
+    description:
+      'Kleine, flinke Echsen, überall auf der Farm an Bäumen, Mauern und Geländern; die Männchen zeigen eine bunte Kehlfahne, um ihr Revier zu verteidigen oder ein Weibchen anzulocken.',
+  },
+  {
+    image: img('wildlife/glass_frog.jpg'),
+    alt: 'Ein Glasfrosch mit durchscheinender Haut',
+    name: 'Glasfrösche',
+    latin: 'Centrolenidae',
+    description:
+      'Blassgrüne Frösche der Waldbäche mit durchscheinender Haut — manche Arten sind so durchsichtig, dass man von unten ihre Organe sieht. Ihre Rufe erklingen nachts aus den Pflanzen über dem Wasser.',
+  },
+  {
+    image: img('wildlife/highland_tree_frog.jpg'),
+    alt: 'Ein Laubfrosch nachts auf einem Farnwedel',
+    name: 'Laubfrösche des Hochlands',
+    latin: 'verschiedene Arten',
+    description:
+      'Der Nachtchor des Nebelwaldes — kleine, bunt gezeichnete Frösche, die nach Regen aus Bromelien und feuchtem Laub rufen, am aktivsten in den kühlen, nebligen Stunden nach Einbruch der Dunkelheit. Dieser saß nachts auf einem Farnblatt, direkt auf dem Gelände.',
+  },
+];
+
+const treesAndOrchids = [
+  { name: 'Hochland-Eichen', latin: 'Quercus costaricensis & Q. copeyensis', description: 'Endemische Eichen, die das obere Kronendach beherrschen und teils 50 Meter erreichen — das tragende Gerüst dieses Nebelwaldes, deren Äste Moos und Aufsitzerpflanzen Halt geben.' },
+  { name: 'Wilde Avocados', latin: 'Familie Lauraceae', description: 'Die an kleinen Wildavocados reiche Familie der Lorbeergewächse bildet einen großen Teil der mittleren Baumschicht — und ist der Grund, warum der Quetzal diesen Wald wählt, denn wilde Avocados machen fast seine gesamte Nahrung aus.' },
+  { name: 'Zwergbambus', latin: 'Chusquea spp.', description: 'Ein verschlungener, schattenverträglicher Bambus im Unterholz großer Teile des wilderen Geländes, der Vögeln und kleinen Säugetieren Deckung bietet.' },
+  { name: 'Orchideen', latin: 'Familie Orchidaceae', description: 'Im Hochland von Talamanca und Chiriquí wachsen rund 300 Orchideenarten — eine der höchsten Dichten weltweit, die meisten als Aufsitzer auf bemoosten Ästen statt im Boden.' },
+  { name: 'Baumfarne', latin: 'Cyatheaceae', description: 'Uralte, langsam wachsende Farne, die eine eigene Schicht unter dem Kronendach bilden und ihre eingerollten Spitzen zu breiten Wedeln entfalten — eine typische Silhouette des Nebelwaldes von Talamanca.' },
+  { name: 'Moose & Epiphyten', latin: 'verschiedene Familien', description: 'Der ständige Nebel hüllt Äste, Stämme und selbst Zaunpfähle in Moos, Flechten und Bromelien — derselbe Bewuchs, der den alten Bäumen der Farm ihr zottiges, märchenhaftes Aussehen gibt.' },
+];
+---
+
+<PageLayout locale="de"
+  title="Tierwelt rund um die Farm | Wild on the Farm, Boquete Cloud Forest Lodge"
+  description="Affen, Wildkatzen, Tapire, Faultiere, Pekaris und Grubenottern des Nebelwaldes teilen sich den Nationalpark Amistad mit Wild on the Farm."
+  path="/de/tierwelt/"
+  image={ogImage.src}
+  pullIntro="Die Farm liegt im Hochland des Internationalen Parks La Amistad — eines der größten und wildesten Schutzgebiete Mittelamerikas, Heimat von Affen, Wildkatzen und Säugetieren, die man selten in der Nähe einer Unterkunft zu Gesicht bekommt."
+>
+  <Fragment slot="hero">
+    <PageHero image={heroImage} alt="Blick auf den Nebelwald, die Heimat der Tiere rund um die Farm" eyebrow="Tierwelt rund um die Farm">
+      Diesen Wald teilen sich nicht nur Vögel.
+    </PageHero>
+  </Fragment>
+
+  <Section label="Eine seltene Begegnung" heading="Der Jaguar oder die Schönheit einer Nacht">
+    <p>
+      Wild on the Farm ist eins mit dem Nationalpark La Amistad. Hier gibt es keine Grenze zur
+      Wildnis; die Begegnungen sind souverän.
+    </p>
+    <p>
+      Nicht selten kreuzt man auf unseren Pfaden frische Spuren — Jaguar, Ozelot, Jaguarundi,
+      Hirsch, Pekari. In zwanzig Jahren hat mich der Herr dieser Gefilde, der Jaguar, dreimal mit
+      seiner Gegenwart beehrt. Das letzte Mal unter dem vollen Licht des letzten Mondes.
+    </p>
+    <p>
+      Um drei Uhr morgens reißt mich ein ungewöhnliches Poltern zwischen meinen Terrassenmöbeln
+      aus dem Schlaf. Mein erster Gedanke gilt einem streunenden Hund. Meine wunderbare Hündin
+      Jaya hat uns vor zwei Monaten verlassen, und seit sie fort ist, schreckt nichts mehr die
+      Gelegenheitsbesucher ab. Ich gehe ans Fenster. Der Mond wirft eine fast unverschämte
+      Helligkeit auf die Landschaft. Zuerst erkenne ich eine dunkle, bewegte Masse. Überzeugt,
+      es mit irgendeinem Köter zu tun zu haben, stoße ich einen Schrei aus, um ihn zu verjagen.
+    </p>
+    <p>
+      Da teilt sich die dunkle Masse in zwei kleine Fellknäuel, während die lange, schwere,
+      majestätische Silhouette der Mutter auf die Terrasse tritt. Keine Panik. Mutter und Junge
+      setzen ihren ruhigen Streifzug fort und gleiten auf Samtpfoten zu einer nächtlichen
+      Inspektion der Farm. Am Morgen werden wir ihre frischen Spuren finden, die sich zwischen den
+      Hütten hindurchschlängeln, kurz bevor sie in die Verschwiegenheit des Waldes zurückkehren.
+    </p>
+    <p>
+      Ich habe den größten Teil meines Lebens in der rauen Natur verbracht. Und doch bleibt es
+      für mich ein absolutes Wunder, dieses wilde Leben so nah pulsieren zu spüren, fast auf
+      Atemweite. Ein Augenblick der Gnade, so notwendig für mich wie das Atmen.
+    </p>
+    <p>— Der Gründer, Wild on the Farm</p>
+  </Section>
+
+  <Section label="Der Beweis" heading="Ihre Spuren am Morgen danach.">
+    <p>Pfotenabdrücke der Jaguarin und ihrer Jungen auf den Terrassendielen und im weichen Boden hinter der Hütte Quetzal.</p>
+    <PhotoGrid items={trackPhotos} groupId="wildlife-tracks" />
+  </Section>
+
+  <Section label="Affen" heading="Man hört sie, bevor man sie sieht.">
+    <CardGrid>
+      {primates.map((s) => (
+        <ImageTextCard image={s.image} alt={s.alt} title={s.name} eyebrow={s.latin} groupId="wildlife-primates">
+          {s.description}
+        </ImageTextCard>
+      ))}
+    </CardGrid>
+  </Section>
+
+  <Section label="Wildkatzen" heading="Alle sechs Katzenarten Mittelamerikas leben in diesem Park.">
+    <CardGrid>
+      {wildCats.map((s) => (
+        <ImageTextCard image={s.image} alt={s.alt} title={s.name} eyebrow={s.latin} groupId="wildlife-cats">
+          {s.description}
+        </ImageTextCard>
+      ))}
+    </CardGrid>
+  </Section>
+
+  <Section label="Pflanzenfresser & Pekaris" heading="Die Weidegänger und Wildschweine des Waldbodens.">
+    <CardGrid>
+      {herbivoresAndPeccaries.map((s) => (
+        <ImageTextCard image={s.image} alt={s.alt} title={s.name} eyebrow={s.latin} groupId="wildlife-herbivores">
+          {s.description}
+        </ImageTextCard>
+      ))}
+    </CardGrid>
+  </Section>
+
+  <Section label="Faultiere & kleine Säugetiere" heading="Gemächliche und stille Bewohner.">
+    <CardGrid>
+      {slothsAndSmallMammals.map((s) => (
+        <ImageTextCard image={s.image} alt={s.alt} title={s.name} eyebrow={s.latin} groupId="wildlife-sloths">
+          {s.description}
+        </ImageTextCard>
+      ))}
+    </CardGrid>
+  </Section>
+
+  <Section label="Reptilien & Amphibien" heading="Klein, gut getarnt und meist harmlos.">
+    <p>
+      In dieser Höhe ist es zu kalt für die Fer-de-Lance, die Giftschlange, die man am meisten mit
+      Panama verbindet — diese Art bleibt in der Gegend der Stadt Boquete, rund 700 Meter tiefer.
+      Hier oben sind die Grubenottern kleiner, grüner und leben in den Bäumen.
+    </p>
+    <CardGrid>
+      {reptilesAndAmphibians.map((s) => (
+        <ImageTextCard image={s.image} alt={s.alt} title={s.name} eyebrow={s.latin} groupId="wildlife-reptiles">
+          {s.description}
+        </ImageTextCard>
+      ))}
+    </CardGrid>
+  </Section>
+
+  <Section label="Bäume & Orchideen des Kronendachs" heading="Einer der epiphytenreichsten Wälder der Erde.">
+    <CardGrid>
+      {treesAndOrchids.map((t) => (
+        <TextCard title={t.name} eyebrow={t.latin}>
+          <p>{t.description}</p>
+        </TextCard>
+      ))}
+    </CardGrid>
+  </Section>
+
+  <Section>
+    <NoteBox>
+      <p>
+        Bildnachweis: Die Fotos von Wildkatzen, Tapir, Nasenbär, Aguti, Hirsch, Pekaris,
+        Faultieren, Tamandua, Beutelratte, Anolis und Glasfrosch sind Creative-Commons-Aufnahmen
+        über Wikimedia Commons; die Talamanca-Palmlanzenotter, der Kapuzineraffe, der
+        Mantelbrüllaffe, La Lora und der Hochland-Laubfrosch sind eigene Fotos der Farm, ebenso die
+        vier Aufnahmen der Jaguarspuren oben.
+      </p>
+    </NoteBox>
+  </Section>
+
+  <Fragment slot="footer">
+    <div class="section-label">Planen Sie Ihren Besuch</div>
+    <h2>Stille Morgen, stille Pfade.</h2>
+    <p>Die meisten Säugetiere hier sind scheu und vor allem in der Dämmerung oder nachts aktiv — ein geführter Spaziergang erhöht die Chance auf eine Begegnung.</p>
+    <div class="contact-list">
+      <a href="/de/wandern/">Wandern &amp; Wege →</a>
+      <a href="/de/vogelbeobachtung/">Vogelbeobachtung →</a>
+    </div>
+  </Fragment>
+</PageLayout>

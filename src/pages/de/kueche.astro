@@ -1,0 +1,98 @@
+---
+import { getImage } from 'astro:assets';
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import PhotoGrid from '../../components/PhotoGrid.astro';
+import { img } from '../../lib/images';
+
+const heroImage = img('kitchen/dining_room.jpg');
+const ogImage = await getImage({ src: heroImage, width: 1200, format: 'webp' });
+
+const diningPhotos = [
+  { image: img('kitchen/dining_room.jpg'), alt: 'Der gedeckte Speiseraum bei Wild on the Farm' },
+  { image: img('kitchen/dining_room_detail.jpg'), alt: 'Detail der Holzmöbel im Speiseraum' },
+];
+
+const kitchenPhotos = [
+  { image: img('kitchen/kitchen_wide.jpg'), alt: 'Weiter Blick in die Farmküche' },
+  { image: img('kitchen/cook_at_work.jpg'), alt: 'Der Koch bereitet in der Farmküche eine Mahlzeit zu' },
+];
+
+const tablePhotos = [
+  { image: img('kitchen/table_guests_1.jpg'), alt: 'Gäste beim gemeinsamen Essen an der langen Tafel' },
+  { image: img('kitchen/table_guests_2.jpg'), alt: 'Gäste beisammen an der langen Tafel' },
+];
+
+const foodPhotos = [
+  { image: img('food/chicken_stew.jpg'), alt: 'Hühnereintopf mit Gemüse von der Farm' },
+  { image: img('food/roasted_tomatoes.jpg'), alt: 'Geröstete Tomaten aus dem Garten' },
+  { image: img('food/plated_dish.jpg'), alt: 'Ein angerichteter Teller bei Wild on the Farm' },
+  { image: img('food/four_salads.jpg'), alt: 'Vier saisonale Salate aus dem Garten' },
+  { image: img('food/salad_with_view.jpg'), alt: 'Frischer Salat mit Blick über den Nebelwald' },
+];
+---
+
+<PageLayout locale="de"
+  title="Die Küche | Wild on the Farm, Boquete Cloud Forest Lodge"
+  description="Die Farmküche von Wild on the Farm, Boquete: Bio-Produkte aus unseren Terrassengärten, schlicht zubereitet und gemeinsam an einer langen Tafel genossen."
+  path="/de/kueche/"
+  image={ogImage.src}
+  pullIntro="
+    Gemeinsam an einer langen Tafel zu sitzen, Sprachen und Kulturen in einem kostbaren Augenblick der Menschlichkeit zu verbinden: Das ist das schönste Geschenk, das unser Berg zu bieten hat. Willkommen in Pachapapas Küche.
+    Hier knistert das Feuer, und die Aromen finden ihre Harmonie zwischen Genuss, Gesundheit und Vielfalt. Wildpflanzen haben einen Ehrenplatz — köstlich und voll stiller Kraft.
+    Jeder Tag ist ein neues, weißes Blatt. Meine Küche ist frei, geformt vom Rhythmus der Gartenernte, vom Wetter und von der Eingebung des Morgens.
+  "
+>
+  <Fragment slot="hero">
+    <PageHero image={heroImage} alt="Der Speiseraum bei Wild on the Farm" eyebrow="Die Küche">
+      Die Küche von Pachapapa.
+    </PageHero>
+  </Fragment>
+
+  <Section label="Der Speiseraum">
+    <p class="display">
+      Willkommen in Pachapapas Zuhause.
+    </p>
+    <PhotoGrid items={diningPhotos} groupId="kitchen-dining" />
+  </Section>
+
+  <Section label="Die Küche">
+    <p class="display">
+      Wo der Zauberer des Geschmacks mit den Aromen der Farm jongliert.
+    </p>
+    <PhotoGrid items={kitchenPhotos} groupId="kitchen-kitchen" />
+  </Section>
+
+  <Section label="Rund um den Tisch">
+    <p class="display">
+      An unserem Tisch verschwinden die Grenzen und machen Platz für den Geschmack des Teilens, die Freude am guten Essen und den Zauber einer Begegnung, die alle verbindet.
+    </p>
+    <PhotoGrid items={tablePhotos} groupId="kitchen-table" />
+  </Section>
+
+  <Section label="Aus unserem Garten" heading="Bio, saisonal, wenige Schritte vom Herd.">
+    <p class="display">
+      Sein Herz schlägt bis zum letzten Puls: Der Garten bewahrt achtzehn Jahre des Ausprobierens
+      und der Erfahrung. Wir nähren den Boden, und der Boden nährt seinerseits die Pflanzen, die
+      ihre Lebenskraft zu Ihnen tragen. Jeder andere Weg schadet Ihrer Gesundheit.
+    </p>
+    <p><a href="/de/garten/"><strong>Den Garten besuchen →</strong></a></p>
+  </Section>
+
+  <Section label="Was wir kochen">
+    <p class="display">
+      Unsere Küche erzählt von dem Land um uns herum und vom einzigartigen Geschmack unseres Klimas. An diesem großzügigen, geselligen Tisch wird jeder Teller zum Spiegel des Ortes, den wir Zuhause nennen — und der Verbundenheit, die uns zusammenführt.
+    </p>
+    <PhotoGrid items={foodPhotos} groupId="kitchen-food" />
+  </Section>
+
+  <Fragment slot="footer">
+    <div class="section-label">Planen Sie Ihren Besuch</div>
+    <h2>Schon hungrig?</h2>
+    <div class="contact-list">
+      <a href="/de/farm/">Die Farm →</a>
+      <a href="/de/lodge/">Die Lodge →</a>
+    </div>
+  </Fragment>
+</PageLayout>

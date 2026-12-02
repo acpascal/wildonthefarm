@@ -1,0 +1,77 @@
+---
+import { getImage } from 'astro:assets';
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import { business } from '../../data/business';
+import { img } from '../../lib/images';
+import { mailtoHref } from '../../i18n/utils';
+
+const heroImage = img('farm/property_overview.jpg');
+const ogImage = await getImage({ src: heroImage, width: 1200, format: 'webp' });
+---
+
+<PageLayout locale="de"
+  title="Rechtliche Hinweise & Urheberrecht | Wild on the Farm, Boquete Cloud Forest Lodge"
+  description="Urheberrecht und Nutzungsbedingungen für die Texte, Fotos und Journal-Artikel auf wildonthefarm.com."
+  path="/de/rechtliche-hinweise/"
+  image={ogImage.src}
+  pullIntro="Die Texte, Fotos und Artikel dieser Website sind Originalwerke — hier steht, was das für alle bedeutet, die sie weiterverwenden möchten."
+>
+  <Fragment slot="hero">
+    <PageHero image={heroImage} alt="Luftaufnahme der Farm" eyebrow="Rechtliches">
+      Rechtliche Hinweise &amp; Urheberrecht
+    </PageHero>
+  </Fragment>
+
+  <Section label="Urheberrecht" heading="Alle Inhalte sind urheberrechtlich geschützt.">
+    <div class="max-prose">
+      <p>
+        Sofern nicht anders angegeben, sind alle Texte, Fotos und sonstigen Originalinhalte auf
+        wildonthefarm.com — einschließlich aller Artikel im Journal — Eigentum von{' '}
+        <strong>{business.name}, {business.tagline}</strong> und vom Augenblick ihrer Entstehung an
+        urheberrechtlich geschützt. Eine gesonderte Registrierung ist für diesen Schutz nicht
+        erforderlich.
+      </p>
+      <p>
+        Einige wenige Bilder, die im Journal historische oder wissenschaftliche Zusammenhänge
+        veranschaulichen, sind keine eigenen Fotos, sondern gemeinfrei oder unter einer
+        Creative-Commons-Lizenz wiedergegeben — in diesen Fällen stehen Quelle und Lizenz direkt
+        unter dem Artikel.
+      </p>
+    </div>
+  </Section>
+
+  <Section label="Weiterverwendung" heading="Was Sie damit tun dürfen — und was nicht.">
+    <div class="max-prose">
+      <p>
+        Sie dürfen jeden Artikel gern lesen, verlinken oder zu privaten, redaktionellen oder
+        Besprechungszwecken kurz daraus zitieren, sofern Sie {business.name} nennen und auf die
+        Originalseite verlinken.
+      </p>
+      <p>
+        Ohne unsere vorherige schriftliche Zustimmung nicht gestattet sind: die vollständige oder
+        wesentliche Wiederveröffentlichung eines Artikels auf einer anderen Website, in einem
+        Druckwerk oder Newsletter; die Verwendung unserer Texte oder Fotos in Werbematerial eines
+        anderen Unternehmens; sowie die ganze oder teilweise Nutzung dieser Inhalte zum Trainieren,
+        Feinabstimmen oder sonstigen Entwickeln eines Modells der künstlichen Intelligenz oder des
+        maschinellen Lernens.
+      </p>
+      <p>
+        Wenn Sie mehr als ein kurzes Zitat wiedergeben oder ein Foto lizenzieren möchten, schreiben
+        Sie uns einfach — wir sprechen in der Regel gern darüber.
+      </p>
+      <p>
+        <a href={mailtoHref(business.email, 'de')}>{business.email}</a>
+      </p>
+    </div>
+  </Section>
+
+  <Fragment slot="footer">
+    <div class="section-label">Fragen?</div>
+    <h2>Melden Sie sich.</h2>
+    <div class="contact-list">
+      <a href="/de/kontakt/">Kontakt →</a>
+    </div>
+  </Fragment>
+</PageLayout>

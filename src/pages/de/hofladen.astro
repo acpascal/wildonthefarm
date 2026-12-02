@@ -1,0 +1,132 @@
+---
+import { getImage } from 'astro:assets';
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Split from '../../components/Split.astro';
+import CardGrid from '../../components/CardGrid.astro';
+import TextCard from '../../components/TextCard.astro';
+import ReserveContactBlock from '../../components/ReserveContactBlock.astro';
+import { img } from '../../lib/images';
+
+const heroImage = img('products/macadamia_harvest.jpg');
+const ogImage = await getImage({ src: heroImage, width: 1200, format: 'webp' });
+const macadamiaSplitImage = await getImage({ src: heroImage, width: 800, format: 'webp' });
+const fertilizerSplitImage = await getImage({ src: img('garden/garden_harvest.jpg'), width: 800, format: 'webp' });
+---
+
+<PageLayout locale="de"
+  title="Produkte von der Farm | Wild on the Farm, Boquete Cloud Forest Lodge"
+  description="Bio-Macadamianüsse und Farmprodukte, angebaut und geerntet bei Wild on the Farm, Boquete, Panama — direkt auf der Farm bestellen."
+  path="/de/hofladen/"
+  image={ogImage.src}
+  pullIntro="Macadamianüsse, Kräutertees, Eingemachtes, Fermentiertes und ein in 18 Jahren perfektionierter Gartendünger — alles von Hand auf der Farm angebaut und hergestellt, auf 1.800 Metern im Nebelwald Panamas."
+>
+  <Fragment slot="hero">
+    <PageHero image={heroImage} alt="Frisch geerntete Macadamianüsse von der Farm" eyebrow="Produkte von der Farm">
+      Alles, was wir anbauen — und manches davon dürfen Sie mitnehmen.
+    </PageHero>
+  </Fragment>
+
+  <Section id="macadamia" label="Macadamianüsse" heading="Auf der Farm gewachsen, von Hand geerntet.">
+    <Split>
+      <div>
+        <p>
+          Unsere Macadamiabäume gehören seit Jahren zur Farm, biologisch gezogen neben den
+          Gemüsegärten und dem Nebelwald. Jede Ernte wird vor Ort gesammelt, geknackt und
+          verarbeitet.
+        </p>
+        <div class="amenity-list">
+          <span>Biologisch angebaut</span>
+          <span>Von Hand geerntet</span>
+          <span>Von der Farm bis vor Ihre Tür</span>
+        </div>
+      </div>
+      <div>
+        <div class="story-img" style={`background-image:url(${macadamiaSplitImage.src})`} role="img" aria-label="Frisch geerntete Macadamianüsse" />
+      </div>
+    </Split>
+  </Section>
+
+  <Section id="teas" label="Kräutertees" heading="Zwei Mischungen, auf der Farm angebaut und getrocknet.">
+    <p>
+      Kräuterteemischungen aus dem, was auf der Farm wächst — eine für den Morgen und eine für den
+      Abend. Neugierig auf die Zutaten? Das Journal (auf Englisch) stellt jede Pflanze dieser
+      Mischungen ausführlich vor, samt ihrer überlieferten Anwendungen.
+    </p>
+    <CardGrid cols={2}>
+      <TextCard title="Morgenmischung" eyebrow="Jiaogulan, Brennnessel & Rosmarin">
+        <p>
+          Auf der Farm angebaut und getrocknet. Im Journal (Englisch) lesen Sie über <a href="/journal/jiaogulan/">Jiaogulan</a>,{' '}
+          <a href="/journal/nettle/">Brennnessel</a> und <a href="/journal/rosemary/">Rosmarin</a>.
+        </p>
+      </TextCard>
+      <TextCard title="Abendmischung" eyebrow="Jiaogulan, Brennnessel & Verbene">
+        <p>
+          Auf der Farm angebaut und getrocknet. Im Journal (Englisch) lesen Sie über <a href="/journal/jiaogulan/">Jiaogulan</a>,{' '}
+          <a href="/journal/nettle/">Brennnessel</a> und <a href="/journal/verbena/">Verbene</a>.
+        </p>
+      </TextCard>
+    </CardGrid>
+  </Section>
+
+  <Section id="ferments" label="Eingemachtes & Fermentiertes" heading="Konfitüren, Suppen und milchsauer vergorenes Gemüse.">
+    <p>Eingemachtes in kleinen Mengen aus eigener Gartenernte und traditionelle Milchsäuregärung.</p>
+    <CardGrid>
+      <TextCard title="Baumtomaten-Konfitüre" eyebrow="Tamarillo">
+        <p>Eine fruchtige, leicht säuerliche Konfitüre aus den Baumtomaten der Farm.</p>
+      </TextCard>
+      <TextCard title="Brennnesselsuppe" eyebrow="Ortie">
+        <p>Eine einfache, erdige Suppe aus <a href="/journal/nettle/">Brennnesseln</a> von der Farm.</p>
+      </TextCard>
+      <TextCard title="Kimchi & Fermente" eyebrow="Milchsäuregärung">
+        <p>
+          Unser <a href="/journal/garden-kimchi/">Garten-Kimchi</a> und anderes milchsauer
+          vergorenes Gemüse aus dem Garten.
+        </p>
+      </TextCard>
+    </CardGrid>
+  </Section>
+
+  <Section id="fertilizer" label="Gartendünger" heading="18 Jahre Experimentieren in einer Mischung.">
+    <Split>
+      <div>
+        <p>
+          Ein flüssiger Pflanzendünger (Jauche) aus vergorener Brennnessel, Beinwell und Tithonia —
+          eine Mischung, die in 18 Jahren Anbau auf dieser Farm verfeinert wurde. Nur für den
+          Garten, nicht zum Verzehr.
+        </p>
+        <div class="amenity-list">
+          <span>Brennnessel</span>
+          <span>Beinwell</span>
+          <span>Tithonia</span>
+          <span>In 18 Jahren gereift</span>
+        </div>
+      </div>
+      <div>
+        <div class="story-img" style={`background-image:url(${fertilizerSplitImage.src})`} role="img" aria-label="Geerntetes Gemüse aus dem Bio-Garten" />
+      </div>
+    </Split>
+  </Section>
+
+  <Section label="Die neueste Ernte" heading="Folgen Sie uns auf Instagram.">
+    <p>
+      Aktuelle Erntefotos, verfügbare Produkte und was gerade frisch von der Farm kommt, finden Sie
+      auf Instagram.
+    </p>
+    <div class="contact-list">
+      <a href="https://www.instagram.com/wildonthefarm">@wildonthefarm auf Instagram →</a>
+    </div>
+  </Section>
+
+  <Section id="order" label="So bestellen Sie" heading="Schreiben Sie uns direkt — ohne Online-Kasse.">
+    <p>
+      Schreiben Sie uns per WhatsApp oder E-Mail, was Sie möchten; wir bestätigen Verfügbarkeit,
+      Preis und wie Sie Ihre Bestellung erhalten.
+    </p>
+  </Section>
+
+  <Fragment slot="footer">
+    <ReserveContactBlock locale="de" label="Bestellen" heading="Melden Sie sich, um zu bestellen." />
+  </Fragment>
+</PageLayout>

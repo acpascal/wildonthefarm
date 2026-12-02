@@ -1,0 +1,152 @@
+---
+import { getImage, Image } from 'astro:assets';
+import PageLayout from '../../layouts/PageLayout.astro';
+import PhotoHero from '../../components/PhotoHero.astro';
+import Section from '../../components/Section.astro';
+import Split from '../../components/Split.astro';
+import Gallery from '../../components/Gallery.astro';
+import QuoteSection from '../../components/QuoteSection.astro';
+import { img } from '../../lib/images';
+
+const heroImage = img('farm/hero.jpg');
+const ogImage = await getImage({ src: heroImage, width: 1200, format: 'webp' });
+
+const permacultureImage = img('retreats/goats_permaculture_2.jpg');
+
+const galleryItems = [
+  { image: img('farm/property_overview.jpg'), alt: 'Luftaufnahme der Farm im Nebelwald', size: 'lg' as const },
+  { image: img('farm/gallery_1.jpg'), alt: 'Landschaft der Farm bei Wild on the Farm' },
+  { image: img('farm/gallery_2.jpg'), alt: 'Landschaft der Farm bei Wild on the Farm', size: 'tall' as const },
+  { image: img('farm/overview_1.jpg'), alt: 'Überblick über die Farm im Nebelwald', size: 'wide' as const },
+  { image: img('farm/gallery_4.jpg'), alt: 'Landschaft der Farm bei Wild on the Farm' },
+  { image: img('farm/pergola.jpg'), alt: 'Pergola auf dem Farmgelände' },
+];
+---
+
+<PageLayout locale="de"
+  title="Die Farm | Wild on the Farm, Boquete Cloud Forest Lodge"
+  description="Urlaub auf einer Biofarm, geprägt von achtzehn Jahren Permakultur auf 1.800 m Höhe im Nebelwald Panamas, am Rand des Nationalparks Amistad."
+  path="/de/farm/"
+  image={ogImage.src}
+  pullIntro="Auf 1.800 Metern in den Nebelwald des Nationalparks Amistad geschmiegt, ist unsere Farm ein Hort des Friedens, der Stille und der frischen Bergluft. Ihre Ruhe ist fast klösterlich — abgeschieden in wilder Natur lädt sie dazu ein, neue Kraft zu schöpfen und wieder zum Wesentlichen des Lebens zu finden."
+>
+  <Fragment slot="hero">
+    <PhotoHero image={heroImage} alt="Die Farm von Wild on the Farm, Boquete" eyebrow="Die Farm">
+      Achtzehn Jahre in der Erde, bevor der erste Gast kam.
+    </PhotoHero>
+  </Fragment>
+
+  <Section label="In Bildern" heading="Eine Landschaft, die lange vor uns da war.">
+    <Gallery items={galleryItems} groupId="the-farm" />
+  </Section>
+
+  <Section>
+    <Split>
+      <div>
+        <div class="section-label">Seit 2008</div>
+        <h2 class="lede">Eine bewirtschaftete Farm, lange bevor man hier übernachten konnte.</h2>
+      </div>
+      <div>
+        <p>
+          Wild on the Farm wurde nie gebaut, um wie eine Farm auszusehen. Es ist seit 2008 eine —
+          eine Biofarm mit Macadamiaplantage, bewirtschaftet in geduldigem Einklang mit dem
+          Nebelwald ringsum.
+        </p>
+        <p>
+          2025 öffneten drei handgefertigte Hütten erstmals ihre Türen. Alles andere — der Boden,
+          die Bäume, der Rhythmus der Jahreszeiten — war schon da, in achtzehn Jahren gewachsen.
+        </p>
+      </div>
+    </Split>
+  </Section>
+
+  <Section>
+    <Split>
+      <div>
+        <div class="section-label">Ein Leben nach den Regeln der Permakultur</div>
+        <h2 class="lede">Mit dem Berg arbeiten, nicht gegen ihn.</h2>
+        <p>
+          Die Farm arbeitet vollständig netzunabhängig. Solarpaneele liefern unseren Strom, und
+          unser Wasser kommt aus einer Quelle, die direkt aus dem Fels entspringt, rund zweieinhalb
+          Kilometer tief im Nationalpark Amistad.
+        </p>
+        <p>
+          Über die Jahre haben wir den Hang zu ziegelgefassten Terrassen geformt, auf denen
+          Gemüse, Würzkräuter und Heilpflanzen im Wechsel wachsen. Eine kleine Schafherde weidet
+          tagsüber unter den Macadamia- und Obstbäumen — sie lichtet das Unterholz und düngt dabei
+          den Boden — und kehrt jeden Abend in die Sicherheit ihres Pferchs zurück, geschützt vor
+          Raubtieren. Ihr Mist wird zusammen mit dem unserer Hühner kompostiert und dem Land
+          zurückgegeben.
+        </p>
+        <p>
+          Auch unsere flüssigen Pflanzendünger stellen wir selbst her: Brennnessel, Beinwell und
+          Tithonia, zu natürlichem Dünger vergoren, der die Terrassen versorgt, ohne dass etwas von
+          außen zugekauft werden muss. Dieselbe Brennnessel findet den Weg in unsere Küche — in
+          Suppen und in die Tees, die wir bei Tisch servieren.
+        </p>
+      </div>
+      <div class="split-photo">
+        <Image
+          src={permacultureImage}
+          alt="Ziegen am Hang der Farm, in der Ferne der Volcán Barú"
+          widths={[400, 700, 1000]}
+          sizes="(min-width: 860px) 50vw, 100vw"
+          loading="lazy"
+        />
+      </div>
+    </Split>
+  </Section>
+
+  <Section>
+    <Split>
+      <div>
+        <div class="section-label">Mehr als ein Rückzugsort</div>
+        <h2 class="lede">Zuerst eine lebendige Farm, dann ein Zufluchtsort für ganz verschiedene Reisende.</h2>
+      </div>
+      <div>
+        <p>
+          Die Ruhe hier ist nicht einer bestimmten Art von Gast vorbehalten. Es ist dieselbe
+          Stille, die in der Morgendämmerung das Ohr des Vogelbeobachters schärft, die einen
+          Wanderweg länger und schöner erscheinen lässt und die aus einer einfachen Mahlzeit aus
+          dem Garten etwas macht, für das man sich Zeit nimmt.
+        </p>
+      </div>
+    </Split>
+  </Section>
+
+  <QuoteSection cite="— Pascal, Gründer">
+    „Nachdem er vierzig Jahre lang die wilde Welt zu Fuß durchwandert und von außergewöhnlichen
+    Menschen auf allen Kontinenten gelernt hatte, fand Pascal den idealen Ort, um dieses Wissen
+    anzuwenden — und machte aus dieser Farm einen Zufluchtsort für Reisende, die dieselbe Stille
+    suchen.“
+  </QuoteSection>
+
+  <Section label="So finden Sie uns" heading="Die Farm ansehen und lesen, was Gäste berichten.">
+    <div class="map-embed">
+      <iframe
+        title="Lage von Wild on the Farm auf Google Maps"
+        width="100%"
+        height="450"
+        style="border:0"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3942.6012169702753!2d-82.45058332498353!3d8.823481391229862!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8fa5edd18b24f369%3A0x11b58604931f7e19!2sWild%20on%20the%20farm!5e0!3m2!1sfr!2spa!4v1787767091890!5m2!1sfr!2spa"
+      />
+    </div>
+    <div class="contact-list">
+      <a href="https://www.google.com/maps?cid=1276073423635709465">Unsere Bewertungen auf Google ansehen →</a>
+    </div>
+  </Section>
+
+  <Fragment slot="footer">
+    <div class="section-label">Weiter entdecken</div>
+    <h2>Wohin die Farm Sie als Nächstes führt.</h2>
+    <p>Sehen Sie, wo Sie schlafen, was für Ihren Tisch wächst und welche Wege vor unserer Tür beginnen.</p>
+    <div class="contact-list">
+      <a href="/de/lodge/">Die Hütten →</a>
+      <a href="/de/kueche/">Die Küche →</a>
+      <a href="/de/vogelbeobachtung/">Vögel &amp; Wanderwege →</a>
+    </div>
+  </Fragment>
+</PageLayout>

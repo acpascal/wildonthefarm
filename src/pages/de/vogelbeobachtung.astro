@@ -1,0 +1,113 @@
+---
+import { Image, getImage } from 'astro:assets';
+import PageLayout from '../../layouts/PageLayout.astro';
+import PhotoHero from '../../components/PhotoHero.astro';
+import Section from '../../components/Section.astro';
+import Split from '../../components/Split.astro';
+import CardGrid from '../../components/CardGrid.astro';
+import ImageTextCard from '../../components/ImageTextCard.astro';
+import { img } from '../../lib/images';
+
+const heroImage = img('birds/bird_00.jpg');
+const ogImage = await getImage({ src: heroImage, width: 1200, format: 'webp' });
+
+const quetzalImage = img('birds/bird_01.jpg');
+const chlorophoniaImage = img('birds/bird_02.jpg');
+
+const species = [
+  { image: img('birds/bird_03.jpg'), alt: 'Quetzal, auf der Farm fotografiert', name: 'Quetzal', latin: 'Pharomachrus mocinno', description: 'Ruhig sitzend fangen der schillernd grüne Schopf und die karminrote Brust des Männchens das Licht ein — der sagenumwobenste Bewohner der Farm, hier in Ruhe statt im Flug.' },
+  { image: img('birds/bird_04.jpg'), alt: 'Bluttangare, auf der Farm fotografiert', name: 'Bluttangare', latin: 'Piranga bidentata', description: 'Die Männchen leuchten in einem satten Orangerot mit schwarz-weißen Flügeln, die Weibchen tragen ein sanfteres Ocker. Sucht paarweise nach Nahrung und schließt sich oft durchziehenden Trupps an.' },
+  { image: img('birds/bird_05.jpg'), alt: 'Kletterwaldsänger, auf der Farm fotografiert', name: 'Kletterwaldsänger', latin: 'Mniotilta varia', description: 'Ein Langstreckenzieher aus Nordamerika, der den Winter damit verbringt, wie ein Kleiber an Stämmen und Ästen entlangzuklettern und die Rinde nach Insekten abzusuchen.' },
+  { image: img('birds/bird_06.jpg'), alt: 'Goldhähnchen-Waldsänger, auf der Farm fotografiert', name: 'Goldhähnchen-Waldsänger', latin: 'Basileuterus culicivorus', description: 'Ein stiller, oliv-gelber Waldsänger des Unterholzes, den man öfter hört als sieht, während er Insekten vom niedrigen Laub abliest.' },
+  { image: img('birds/bird_07.jpg'), alt: 'Haarspecht, auf der Farm fotografiert', name: 'Haarspecht', latin: 'Dryobates villosus', description: 'Trommelt zu jeder Stunde auf totes Holz und meißelt mit seinem dafür gemachten Schnabel Insekten heraus — achten Sie auf den weißen Streifen am Rücken.' },
+  { image: img('birds/bird_08.jpg'), alt: 'Mittelamerika-Laubwender, auf der Farm fotografiert', name: 'Mittelamerika-Laubwender', latin: 'Sclerurus mexicanus', description: 'Ein am Boden lebender Waldvogel, der seinem Namen Ehre macht: Mit raschen seitlichen Bewegungen schleudert er das Falllaub beiseite, um darunter Insekten freizulegen.' },
+  { image: img('birds/bird_09.jpg'), alt: 'Bergelaenie, auf der Farm fotografiert', name: 'Bergelaenie', latin: 'Elaenia frantzii', description: 'Ein bescheidener Tyrann des Hochlands, am leichtesten an seinem kratzigen, ansteigenden Ruf aus der mittleren Baumschicht zu erkennen.' },
+  { image: img('birds/bird_10.jpg'), alt: 'Ockerzaunkönig, auf der Farm fotografiert', name: 'Ockerzaunkönig', latin: 'Troglodytes ochraceus', description: 'Ein zimtfarbener Zaunkönig der bemoosten Äste, der oft allein mit aufgestelltem Schwanz durch das Geäst voller Aufsitzerpflanzen turnt.' },
+  { image: img('birds/bird_11.jpg'), alt: 'Violettkehlnymphe, auf der Farm fotografiert', name: 'Violettkehlnymphe', latin: 'Lampornis calolaimus', description: 'Einer der typischen Kolibris der Farm — die Männchen zeigen eine schillernd violette Kehle und einen türkisfarbenen Scheitel, wenn das Licht genau richtig fällt.' },
+  { image: img('birds/bird_12.jpg'), alt: 'Braunschwanzamazilie, auf der Farm fotografiert', name: 'Braunschwanzamazilie', latin: 'Amazilia tzacatl', description: 'Häufig und streitlustig: Dieser Kolibri verteidigt blühende Sträucher mit echter Entschlossenheit und vertreibt Rivalen, die ein Vielfaches größer sind.' },
+  { image: img('birds/bird_13.jpg'), alt: 'Orangekehlelfe, auf der Farm fotografiert', name: 'Orangekehlelfe', latin: 'Selasphorus scintilla', description: 'Einer der kleinsten Vögel der Erde, kaum größer als eine Hummel, der offene, blütenreiche Ränder dem tiefen Wald vorzieht.' },
+  { image: img('birds/bird_14.jpg'), alt: 'Schneebauchamazilie, auf der Farm fotografiert', name: 'Schneebauchamazilie', latin: 'Amazilia edward', description: 'Eine Spezialität des Hochlands mit reinweißem Bauch zu schillerndem Grün — Stammgast an den blühenden Hecken der Farm.' },
+  { image: img('birds/bird_15.jpg'), alt: 'Silberwangentangare, auf der Farm fotografiert', name: 'Silberwangentangare', latin: 'Tangara dowii', description: 'Eine Spezialität des Talamanca-Hochlands, deren blauschwarzer Kopf fein gesprenkelt ist wie mit verstreuten Sternen; zieht in kleinen gemischten Trupps durch das Kronendach.' },
+  { image: img('birds/bird_16.jpg'), alt: 'Zwergdrossel, auf der Farm fotografiert', name: 'Zwergdrossel', latin: 'Catharus ustulatus', description: 'Eine Drossel mit gefleckter Brust, die auf dem Zug zwischen Nord- und Südamerika durchreist und still am Waldboden nach Nahrung sucht.' },
+  { image: img('birds/bird_17.jpg'), alt: 'Grünkronennymphe, auf der Farm fotografiert', name: 'Grünkronennymphe', latin: 'Lampornis castaneoventris', description: 'Nur in diesem Abschnitt des Talamanca-Hochlands zu finden; das Weibchen hat rotbraunes Gefieder an der Unterseite, dazu ein markanter weißer Kehlstreif.' },
+  { image: img('birds/bird_18.jpg'), alt: 'Weißkehldrossel, auf der Farm fotografiert', name: 'Weißkehldrossel', latin: 'Turdus assimilis', description: 'Eine sanft singende Drossel des Waldrands, deren leuchtend orangefarbener Augenring und Schnabel sich vom sonst zurückhaltenden Gefieder abheben.' },
+  { image: img('birds/bird_19.jpg'), alt: 'Mönchswaldsänger, auf der Farm fotografiert', name: 'Mönchswaldsänger', latin: 'Cardellina pusilla', description: 'Ein leuchtend gelber Zugvogel mit adretter schwarzer Kappe, der rastlos durch die niedrigen Zweige huscht und Insekten sucht.' },
+  { image: img('birds/bird_20.jpg'), alt: 'Schwarzgesicht-Klarino, auf der Farm fotografiert', name: 'Schwarzgesicht-Klarino', latin: 'Myadestes melanops', description: 'Sein flötender, wie aus einer anderen Welt klingender Gesang gehört zu den prägenden Klängen des Nebelwaldes, selbst wenn der Vogel verborgen bleibt.' },
+  { image: img('birds/bird_21.jpg'), alt: 'Zahnschnabel-Bartvogel, auf der Farm fotografiert', name: 'Zahnschnabel-Bartvogel', latin: 'Semnornis frantzii', description: 'Ein gedrungener Hochlandvogel mit orangefarbenem Halsband, meist paarweise unterwegs, der im Duett ruft, das weit durch die Bäume trägt.' },
+  { image: img('birds/bird_22.jpg'), alt: 'Rotschwanzbussard, auf der Farm fotografiert', name: 'Rotschwanzbussard', latin: 'Buteo jamaicensis', description: 'Der ansässige Bussard der Farm, oft zu sehen, wie er in der Thermik über dem Tal kreist oder von einem kahlen Ast Ausschau hält.' },
+  { image: img('birds/bird_23.jpg'), alt: 'Schieferwaldsänger, auf der Farm fotografiert', name: 'Schieferwaldsänger', latin: 'Myioborus miniatus', description: 'Ein lebhafter kleiner Waldsänger, der bei der Nahrungssuche fast ständig den Schwanz fächert und mit den Flügeln blitzt, um versteckte Insekten aufzuscheuchen.' },
+  { image: img('birds/bird_24.jpg'), alt: 'Schieferrücken-Musendrossel, auf der Farm fotografiert', name: 'Schieferrücken-Musendrossel', latin: 'Catharus fuscater', description: 'Eine scheue Drossel des Unterholzes mit auffallend orangefarbenem Schnabel und Augenring, eher für ihren klaren, eindringlichen Gesang bekannt als dafür, sich zu zeigen.' },
+  { image: img('birds/bird_25.jpg'), alt: 'Fleckenscheitel-Baumsteiger, auf der Farm fotografiert', name: 'Fleckenscheitel-Baumsteiger', latin: 'Lepidocolaptes affinis', description: 'Windet sich spiralförmig an Stämmen hinauf und stochert mit seinem langen, gebogenen Schnabel in den Rindenspalten, als Teil der gemischten Trupps, die gemeinsam durch den Wald ziehen.' },
+  { image: img('birds/bird_26.jpg'), alt: 'Schwalbenweih, auf der Farm fotografiert', name: 'Schwalbenweih', latin: 'Elanoides forficatus', description: 'Am Himmel unverwechselbar, mit tief gegabeltem Schwanz und mühelosem Gleitflug, während er Insekten und kleine Beute im Flug jagt.' },
+  { image: img('birds/bird_27.jpg'), alt: 'Grünarassari (Laucharassari), auf der Farm fotografiert', name: 'Grünarassari (Laucharassari)', latin: 'Aulacorhynchus prasinus', description: 'Ein kleiner Tukan in leuchtend grünem Gefieder mit zweifarbigem Schnabel, den man oft aus dem Kronendach krächzen hört, bevor man ihn sieht.' },
+  { image: img('birds/bird_28.jpg'), alt: 'Schuppenkehl-Baumspäher, auf der Farm fotografiert', name: 'Schuppenkehl-Baumspäher', latin: 'Anabacerthia variegaticeps', description: 'Ein Bewohner des Unterholzes, der systematisch Büschel toter Blätter durchsucht und nach versteckten Insekten stochert.' },
+];
+---
+
+<PageLayout locale="de"
+  title="Quetzal & Vogelbeobachtung in Boquete, Panama | Wild on the Farm, Boquete Cloud Forest Lodge"
+  description="Vogelbeobachtung in Boquete am Rand des Nationalparks La Amistad: Suchen Sie den Quetzal dort, wo er nistet, unter 28 auf der Farm fotografierten Arten."
+  path="/de/vogelbeobachtung/"
+  image={ogImage.src}
+  pullIntro="In Boquete, am Rand des Nationalparks La Amistad, birgt der Nebelwald einige der begehrtesten Vögel Mittelamerikas — still, geduldig und am besten beim ersten Licht anzutreffen."
+>
+  <Fragment slot="hero">
+    <PhotoHero image={heroImage} alt="Quetzal im Flug bei Wild on the Farm" eyebrow="Vogelbeobachtung — Boquete, Panama">
+      Vogelbeobachtung in Boquete, wo der Quetzal noch nistet.
+    </PhotoHero>
+  </Fragment>
+
+  <Section>
+    <Split divider>
+      <div class="split-photo">
+        <Image src={quetzalImage} alt="Ein Quetzal im Kronendach" widths={[400, 700, 1000]} sizes="(min-width: 860px) 50vw, 100vw" />
+      </div>
+      <div>
+        <div class="section-label">Art im Porträt</div>
+        <h2 class="lede">Quetzal</h2>
+        <p>
+          Panamas legendärster Vogel und für viele Reisende der Grund, überhaupt ins Hochland zu
+          blicken. Die Männchen ziehen fast einen Meter lange, schillernd grüne Schwanzfedern hinter
+          sich her, während sie lautlos durch das Kronendach gleiten, auf der Suche nach wilden
+          Avocados — fast die einzige Frucht, von der sie leben. Am häufigsten sieht man sie in der
+          Morgen- und Abenddämmerung, an den stillen Stellen nahe am Waldrand.
+        </p>
+      </div>
+    </Split>
+
+    <Split divider reverse>
+      <div class="split-photo">
+        <Image src={chlorophoniaImage} alt="Ein Goldbrauenorganist im Unterholz" widths={[400, 700, 1000]} sizes="(min-width: 860px) 50vw, 100vw" />
+      </div>
+      <div>
+        <div class="section-label">Art im Porträt</div>
+        <h2 class="lede">Goldbrauenorganist</h2>
+        <p>
+          Ein kleiner, fast unwirklich bunter Vogel — moosgrün, golden und himmelblau —, der auf der
+          Suche nach Mistelbeeren und kleinen Früchten durch das bemooste Unterholz streift. Leichter
+          zu hören als zu sehen: ein sanfter, gepfiffener Ruf tief aus dem Dickicht.
+        </p>
+      </div>
+    </Split>
+  </Section>
+
+  <Section label="Auf der Farm gesehen" heading="26 weitere Vögel aus Boquete, auf der Farm fotografiert.">
+    <CardGrid>
+      {species.map((s) => (
+        <ImageTextCard image={s.image} alt={s.alt} title={s.name} eyebrow={s.latin} groupId="birdwatching-species">
+          {s.description}
+        </ImageTextCard>
+      ))}
+    </CardGrid>
+  </Section>
+
+  <Fragment slot="footer">
+    <div class="section-label">Planen Sie Ihren Besuch</div>
+    <h2>Wann Sie den Quetzal in Boquete sehen können.</h2>
+    <p>Die beste Zeit ist vom 15. März bis zum 15. Mai, wenn die meisten Vögel nisten und die Quetzale in der Gegend zahlreich sind. Geführte Rundgänge lassen sich für den frühen Morgen vereinbaren, wenn der Wald am lebhaftesten ist. Sagen Sie uns, wenn die Vogelbeobachtung im Mittelpunkt Ihres Aufenthalts steht, und wir planen danach.</p>
+    <div class="contact-list">
+      <a href="/de/wandern/">Wandern &amp; Wege →</a>
+      <a href="/de/farm/">Zurück zur Farm →</a>
+    </div>
+  </Fragment>
+</PageLayout>

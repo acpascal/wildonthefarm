@@ -1,0 +1,228 @@
+---
+import { getImage } from 'astro:assets';
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Split from '../../components/Split.astro';
+import CardGrid from '../../components/CardGrid.astro';
+import TextCard from '../../components/TextCard.astro';
+import { img } from '../../lib/images';
+
+const heroImage = img('retreats/farm_animals.jpg');
+const ogImage = await getImage({ src: heroImage, width: 1200, format: 'webp' });
+
+const detoxImage = await getImage({ src: img('garden/garden_harvest.jpg'), width: 800, format: 'webp' });
+const sisterhoodImage = await getImage({ src: img('retreats/qigong.jpg'), width: 800, format: 'webp' });
+const friendsImage = await getImage({ src: img('kitchen/table_guests_2.jpg'), width: 800, format: 'webp' });
+const businessImage = await getImage({ src: img('retreats/landscape.jpg'), width: 800, format: 'webp' });
+const wholeFarmImage = await getImage({ src: img('retreats/owners_house.jpg'), width: 800, format: 'webp' });
+---
+
+<PageLayout locale="de"
+  title="Preise & Retreats | Wild on the Farm, Boquete Cloud Forest Lodge"
+  description="Hütten ab 250 $ pro Nacht, Frühstück inklusive. Last Minute: 20 % Rabatt 15 Tage vor Anreise, 30 % 7 Tage vorher, falls noch eine Hütte frei ist."
+  path="/de/preise-und-retreats/"
+  image={ogImage.src}
+  pullIntro="Eine Hütte für ein Paar oder das ganze Anwesen für ein Gruppen-Retreat — hier sehen Sie, was beides kostet und was jeweils inbegriffen ist."
+>
+  <Fragment slot="hero">
+    <PageHero image={heroImage} alt="Schafe und Hühner auf der Farm" eyebrow="Ihren Aufenthalt planen">
+      Hüttenpreise und die ganze Farm zur Miete.
+    </PageHero>
+  </Fragment>
+
+  <Section label="Hüttenpreise" heading="Ein Preis für alle drei Hütten, Frühstück inklusive.">
+    <CardGrid cols={4}>
+      <TextCard title="1.–31. Januar" eyebrow="Hochsaison">
+        <p class="price">250 $ / Nacht</p>
+        <p>Frühstück inklusive.</p>
+      </TextCard>
+      <TextCard title="1. Februar – 31. März" eyebrow="Spitzensaison">
+        <p class="price">350 $ / Nacht</p>
+        <p>Frühstück inklusive.</p>
+      </TextCard>
+      <TextCard title="1. April – 20. Dezember" eyebrow="Grüne Saison">
+        <p class="price">250 $ / Nacht</p>
+        <p>Frühstück inklusive.</p>
+      </TextCard>
+      <TextCard title="20.–31. Dezember" eyebrow="Feiertagssaison">
+        <p class="price">350 $ / Nacht</p>
+        <p>Frühstück inklusive.</p>
+      </TextCard>
+    </CardGrid>
+    <p class="fine-print">
+      Preis pro Hütte. Mindestaufenthalt: 2 Nächte. Das Abendessen kann jeden Abend separat
+      vorbestellt werden — siehe unten „Inklusivleistungen“.
+    </p>
+  </Section>
+
+  <Section id="last-minute" label="Last-Minute-Preise" heading="Eine leere Hütte ist eine Hütte mit Rabatt.">
+    <p>
+      Ist eine Hütte kurz vor Ihrem Anreisedatum noch frei, wird sie zu einem reduzierten Preis
+      angeboten — nicht erstattbar, da der Preis für genau dieses Datum gilt.
+    </p>
+    <CardGrid cols={2}>
+      <TextCard title="15 Tage vor Anreise" eyebrow="Wenn die Hütte noch frei ist">
+        <p class="price">20 % Rabatt</p>
+        <p>Nicht erstattbar.</p>
+      </TextCard>
+      <TextCard title="7 Tage vor Anreise" eyebrow="Wenn die Hütte noch frei ist">
+        <p class="price">30 % Rabatt</p>
+        <p>Nicht erstattbar.</p>
+      </TextCard>
+    </CardGrid>
+  </Section>
+
+  <Section label="Inklusivleistungen" heading="Einfache Preise, alles drin.">
+    <div class="amenity-list">
+      <span>Frühstück direkt von der Farm inklusive</span>
+      <span>Eigenes Bad</span>
+      <span>Hochwertige Betten</span>
+      <span>Private Terrasse</span>
+      <span>Solarstrom &amp; Quellwasser</span>
+      <span>WLAN in den Gemeinschaftsbereichen</span>
+      <span>Freier Zugang zu den Wegen der Farm</span>
+      <span>Abholung am Fuß der Straße</span>
+    </div>
+  </Section>
+
+  <Section label="Die ganze Farm mieten" heading="Das ganze Anwesen für Ihr Gruppen-Retreat.">
+    <p>
+      Über die einzelne Hütte hinaus steht das ganze Anwesen für besondere Gruppenaufenthalte zur
+      Verfügung — mindestens eine volle Woche (6 Nächte), mit oder ohne zubereitete Abendessen, mit
+      oder ohne das Haus des Besitzers. Fünf Arten, hier zusammenzukommen, je nachdem, was Ihre
+      Gruppe verbindet.
+    </p>
+  </Section>
+
+  <Section label="Detox-Retreat" heading="Gemächliche Morgen, reines Essen und ein kompletter Neustart.">
+    <Split>
+      <div>
+        <p>
+          Eine volle Woche für Ruhe und Neubeginn — Kräutertees und eine besondere Ernährung mit den
+          Erzeugnissen der Farm, frischer Saft, ein Kochkurs, zwei geführte Wanderungen und jeden
+          Morgen eine Stunde Qi Gong. Mindestens 3 Personen, eine Person pro Hütte.
+        </p>
+        <div class="amenity-list">
+          <span>Frühstück &amp; Abendessen inklusive</span>
+          <span>Besondere Kräutertees &amp; Ernährung</span>
+          <span>Frischer Saft</span>
+          <span>Kochkurs</span>
+          <span>2 geführte Wanderungen</span>
+          <span>Jeden Morgen 1 Stunde Qi Gong</span>
+        </div>
+      </div>
+      <div>
+        <div class="story-img" style={`background-image:url(${detoxImage.src})`} role="img" aria-label="Frische Ernte aus dem Garten" />
+      </div>
+    </Split>
+    <p class="price">2.000 $ / Woche / Person <span class="price-note">— mindestens 3 Personen</span></p>
+    <p class="fine-print">Auf Wunsch zubuchbar: Massage, Yogastunde, weitere Wanderungen, Besuch der Thermalquellen.</p>
+  </Section>
+
+  <Section label="Frauen-Retreat" heading="Eine Woche Verbundenheit, Bewegung und stille Gemeinschaft.">
+    <Split>
+      <div>
+        <p>
+          Im selben Rhythmus wie das Detox-Retreat — Kräutertees und eine besondere Ernährung mit den
+          Erzeugnissen der Farm, frischer Saft, ein Kochkurs, zwei geführte Wanderungen und jeden
+          Morgen eine Stunde Qi Gong — für eine Gruppe, die sich gemeinsam trifft. Mindestens 3
+          Personen, eine Person pro Hütte.
+        </p>
+        <div class="amenity-list">
+          <span>Frühstück &amp; Abendessen inklusive</span>
+          <span>Besondere Kräutertees &amp; Ernährung</span>
+          <span>Frischer Saft</span>
+          <span>Kochkurs</span>
+          <span>2 geführte Wanderungen</span>
+          <span>Jeden Morgen 1 Stunde Qi Gong</span>
+        </div>
+      </div>
+      <div>
+        <div class="story-img" style={`background-image:url(${sisterhoodImage.src})`} role="img" aria-label="Qi Gong auf der Farm" />
+      </div>
+    </Split>
+    <p class="price">2.000 $ / Woche / Person <span class="price-note">— mindestens 3 Personen</span></p>
+    <p class="fine-print">Auf Wunsch zubuchbar: Massage, Yogastunde, weitere Wanderungen, Besuch der Thermalquellen.</p>
+  </Section>
+
+  <Section label="Treffen unter Freunden" heading="Drei Paare, eine Farm, kein Zeitplan außer Ihrem eigenen.">
+    <Split>
+      <div>
+        <p>
+          Bringen Sie Ihre engsten Freunde mit und nehmen Sie das ganze Anwesen für eine Woche — zu
+          zweit pro Hütte, um die Mahlzeiten ist gesorgt, dazu zwei geführte Wanderungen, die alle
+          gemeinsam in den Nebelwald führen. Mindestens 3 Paare.
+        </p>
+        <div class="amenity-list">
+          <span>Frühstück &amp; besonderes Abendessen inklusive</span>
+          <span>2 geführte Wanderungen</span>
+          <span>2 Personen pro Hütte</span>
+        </div>
+      </div>
+      <div>
+        <div class="story-img" style={`background-image:url(${friendsImage.src})`} role="img" aria-label="Gäste beim gemeinsamen Essen" />
+      </div>
+    </Split>
+    <p class="price">2.300 $ / Woche / Paar <span class="price-note">— mindestens 3 Paare</span></p>
+    <p class="fine-print">Auf Wunsch zubuchbar: Massage, Yogastunde, weitere Wanderungen, Besuch der Thermalquellen.</p>
+  </Section>
+
+  <Section label="Business-Retreat" heading="Bringen Sie Ihr Team dorthin, wo es wirklich abschaltet.">
+    <Split>
+      <div>
+        <p>
+          Kein WLAN in den Hütten, keine Ablenkung, nur das Team und der Berg. Drei Personen, eine
+          pro Hütte, mit Verpflegung und zwei fest eingeplanten geführten Wanderungen, die alle
+          gemeinsam nach draußen bringen.
+        </p>
+        <div class="amenity-list">
+          <span>Frühstück &amp; besonderes Abendessen inklusive</span>
+          <span>2 geführte Wanderungen</span>
+          <span>1 Person pro Hütte</span>
+        </div>
+      </div>
+      <div>
+        <div class="story-img" style={`background-image:url(${businessImage.src})`} role="img" aria-label="Blick in die Landschaft von der Farm" />
+      </div>
+    </Split>
+    <p class="price">2.000 $ / Woche / Hütte <span class="price-note">— 3 Personen</span></p>
+    <p class="fine-print">Auf Wunsch zubuchbar: Massage, Yogastunde, weitere Wanderungen, Besuch der Thermalquellen.</p>
+  </Section>
+
+  <Section label="Die ganze Farm" heading="Alles, auch das Haus des Besitzers.">
+    <Split>
+      <div>
+        <p>
+          Das gesamte Anwesen für bis zu 8 Personen — alle drei Hütten und dazu das Haus des
+          Besitzers mit Küche. Eine Küchenhilfe und eine allgemeine Hilfskraft stehen vor Ort bereit,
+          und der eigene Bio-Gemüsegarten und frische Eier der Farm stehen Ihnen zum Kochen zur
+          Verfügung. Mindestens eine Woche (6 Nächte).
+        </p>
+        <div class="amenity-list">
+          <span>Haus des Besitzers &amp; Küche inklusive</span>
+          <span>Küchenhilfe verfügbar</span>
+          <span>Allgemeine Hilfskraft verfügbar</span>
+          <span>Bio-Garten &amp; frische Eier vor Ort</span>
+          <span>Bis zu 8 Personen</span>
+        </div>
+      </div>
+      <div>
+        <div class="story-img" style={`background-image:url(${wholeFarmImage.src})`} role="img" aria-label="Das Haus des Besitzers auf der Farm" />
+      </div>
+    </Split>
+    <p class="price">7.200 $ / Woche <span class="price-note">— bis zu 8 Personen, mindestens 1 Woche (6 Nächte)</span></p>
+    <p class="fine-print">Auf Wunsch zubuchbar: Massage, Yogastunde, weitere Wanderungen, Besuch der Thermalquellen.</p>
+  </Section>
+
+  <Fragment slot="footer">
+    <div class="section-label">Fragen?</div>
+    <h2>Lesen Sie die häufigen Fragen oder schreiben Sie uns direkt.</h2>
+    <p>Ob eine einzelne Hütte oder die ganze Farm — wir helfen Ihnen, das Passende zu finden.</p>
+    <div class="contact-list">
+      <a href="/de/faq/">Häufige Fragen →</a>
+      <a href="/de/kontakt/">Kontakt →</a>
+      <a href="/de/lodge/">Die Hütten ansehen →</a>
+    </div>
+  </Fragment>
+</PageLayout>

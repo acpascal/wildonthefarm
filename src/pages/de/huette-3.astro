@@ -1,0 +1,75 @@
+---
+import { getImage } from 'astro:assets';
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import PhotoGrid from '../../components/PhotoGrid.astro';
+import { img } from '../../lib/images';
+
+const heroImage = img('cabin3/hero_view_3.jpg');
+const ogImage = await getImage({ src: heroImage, width: 1200, format: 'webp' });
+
+const photos = [
+  { image: img('cabin3/gallery_3.jpg'), alt: 'Detail im Schlafzimmer der Hütte Jaguar' },
+  { image: img('cabin3/gallery_4.jpg'), alt: 'Innendetail der Hütte Jaguar' },
+  { image: img('cabin3/gallery_6.jpg'), alt: 'Schlafzimmer der Hütte Jaguar mit Holzofen und Waldblick' },
+  { image: img('cabin3/gallery_7.jpg'), alt: 'Detail des handgeschnitzten Kopfteils' },
+  { image: img('cabin3/gallery_8.jpg'), alt: 'Holzofen der Hütte Jaguar' },
+  { image: img('cabin3/gallery_9.jpg'), alt: 'Hütte Jaguar mit Gründach, vom Nebelwald oberhalb gesehen' },
+  { image: img('cabin3/gallery_10.jpg'), alt: 'Gründach und Holzfassade der Hütte Jaguar' },
+  { image: img('cabin3/gallery_11.jpg'), alt: 'Schlafzimmer mit geschnitztem Bett und gemustertem Fliesenboden' },
+];
+
+const amenities = [
+  'Eigenes Bad',
+  'Handbemalte Jugendstilfliesen',
+  'Handgeschnitztes Kopfteil',
+  'Hochwertige Betten',
+  'Gründach',
+  'Bewusst ohne WLAN und Fernseher',
+];
+---
+
+<PageLayout locale="de"
+  title="Hütte Jaguar | Wild on the Farm, Boquete Cloud Forest Lodge"
+  description="Hütte Jaguar bei Wild on the Farm: handgeschnitztes Kopfteil, botanische Stoffe und ein Bad mit handbemalten Jugendstilfliesen."
+  path="/de/huette-3/"
+  image={ogImage.src}
+  pullIntro="Die Hütte Jaguar lebt vom Detail — ein handgeschnitztes hölzernes Kopfteil, Wäsche mit Pflanzenmotiven und ein Bad, das vom Boden bis zur Decke mit handbemalten Jugendstilfliesen verkleidet ist. Die schmuckvollste der drei Hütten, ohne etwas von ihrer Ruhe zu verlieren."
+>
+  <Fragment slot="hero">
+    <PageHero image={heroImage} alt="Handgeschnitztes Kopfteil und botanische Wäsche der Hütte Jaguar" eyebrow="Übernachten — Hütte Jaguar">
+      Die kunstvollste der drei.
+    </PageHero>
+  </Fragment>
+
+  <Section label="Jeder Winkel" heading="Die ganze Hütte Jaguar.">
+    <PhotoGrid items={photos} groupId="cabin-3" />
+    <div class="amenity-list centered">
+      {amenities.map((item) => <span>{item}</span>)}
+    </div>
+  </Section>
+
+  <Section label="Aufenthalt buchen">
+    <div id="apartmentIframeAll">
+      <script is:inline type="text/javascript" src="https://login.smoobu.com/js/Settings/BookingToolIframe.js"></script>
+      <script is:inline>
+        BookingToolIframe.initialize({
+          url: 'https://login.smoobu.com/de/booking-tool/iframe/1880246',
+          baseUrl: 'https://login.smoobu.com',
+          target: '#apartmentIframeAll',
+        });
+      </script>
+    </div>
+  </Section>
+
+  <Fragment slot="footer">
+    <div class="section-label">Vergleichen</div>
+    <h2>Die anderen Hütten ansehen.</h2>
+    <div class="contact-list">
+      <a href="/de/lodge/">Alle Hütten →</a>
+      <a href="/de/huette-1/">Hütte Quetzal →</a>
+      <a href="/de/huette-2/">Hütte Kolibri →</a>
+    </div>
+  </Fragment>
+</PageLayout>

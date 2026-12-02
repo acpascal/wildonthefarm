@@ -1,0 +1,61 @@
+---
+import { getImage } from 'astro:assets';
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import { business } from '../../data/business';
+import { img } from '../../lib/images';
+import { mailtoHref } from '../../i18n/utils';
+
+const heroImage = img('farm/property_overview.jpg');
+const ogImage = await getImage({ src: heroImage, width: 1200, format: 'webp' });
+---
+
+<PageLayout locale="de"
+  title="Kontakt | Wild on the Farm, Boquete Cloud Forest Lodge"
+  description="So erreichen Sie Wild on the Farm, Boquete Cloud Forest Lodge, direkt per WhatsApp oder E-Mail."
+  path="/de/kontakt/"
+  image={ogImage.src}
+  pullIntro="Eine Frage, die in den häufigen Fragen nicht beantwortet wird? Schreiben Sie uns einfach direkt."
+>
+  <Fragment slot="hero">
+    <PageHero image={heroImage} alt="Luftaufnahme der Farm" eyebrow="Kontakt">
+      So erreichen Sie uns.
+    </PageHero>
+  </Fragment>
+
+  <Section label="Schreiben Sie uns" heading="Auf WhatsApp antworten wir schneller als per E-Mail.">
+    <div class="contact-list contact-list-lg">
+      <a href={business.whatsappHref}>{business.phone} (WhatsApp)</a>
+      <a href={mailtoHref(business.email, 'de')}>{business.email}</a>
+    </div>
+  </Section>
+
+  <Section label="Anfahrt" heading="Wo Sie uns in Boquete finden.">
+    <div class="map-embed">
+      <iframe
+        title="Lage von Wild on the Farm auf Google Maps"
+        width="100%"
+        height="450"
+        style="border:0"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3942.6012169702753!2d-82.45058332498353!3d8.823481391229862!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8fa5edd18b24f369%3A0x11b58604931f7e19!2sWild%20on%20the%20farm!5e0!3m2!1sfr!2spa!4v1787767091890!5m2!1sfr!2spa"
+      />
+    </div>
+    <div class="contact-list">
+      <a href="https://www.google.com/maps?cid=1276073423635709465">Unsere Bewertungen auf Google ansehen →</a>
+    </div>
+  </Section>
+
+  <Fragment slot="footer">
+    <div class="section-label">Bevor Sie fragen</div>
+    <h2>Schauen Sie in die häufigen Fragen — vielleicht ist Ihre schon beantwortet.</h2>
+    <div class="contact-list">
+      <a href="/de/faq/">Häufige Fragen →</a>
+      <a href="/de/preise-und-retreats/">Preise &amp; Retreats →</a>
+      <a href="/de/lodge/">Die Hütten ansehen →</a>
+    </div>
+  </Fragment>
+</PageLayout>

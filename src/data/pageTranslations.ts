@@ -6,6 +6,7 @@ export interface PageTranslation {
   en: string;
   es?: string;
   fr?: string;
+  de?: string;
   ja?: string;
 }
 
@@ -22,69 +23,69 @@ export interface PageTranslation {
 // script is standard practice for Japanese-language sites and avoids
 // percent-encoded URLs.
 export const pageTranslations: PageTranslation[] = [
-  { id: 'home', en: '/', es: '/es/', fr: '/fr/', ja: '/ja/' },
-  { id: 'farm', en: '/farm/', es: '/es/finca/', fr: '/fr/ferme/', ja: '/ja/farm/' },
-  { id: 'story', en: '/story/', es: '/es/historia/', fr: '/fr/histoire/', ja: '/ja/story/' },
-  { id: 'lodge', en: '/lodge/', es: '/es/lodge/', fr: '/fr/lodge/', ja: '/ja/lodge/' },
-  { id: 'food', en: '/food/', es: '/es/comida/', fr: '/fr/cuisine/', ja: '/ja/food/' },
-  { id: 'garden', en: '/garden/', es: '/es/jardin/', fr: '/fr/jardin/', ja: '/ja/garden/' },
+  { id: 'home', en: '/', es: '/es/', fr: '/fr/', ja: '/ja/', de: '/de/' },
+  { id: 'farm', en: '/farm/', es: '/es/finca/', fr: '/fr/ferme/', ja: '/ja/farm/', de: '/de/farm/' },
+  { id: 'story', en: '/story/', es: '/es/historia/', fr: '/fr/histoire/', ja: '/ja/story/', de: '/de/geschichte/' },
+  { id: 'lodge', en: '/lodge/', es: '/es/lodge/', fr: '/fr/lodge/', ja: '/ja/lodge/', de: '/de/lodge/' },
+  { id: 'food', en: '/food/', es: '/es/comida/', fr: '/fr/cuisine/', ja: '/ja/food/', de: '/de/kueche/' },
+  { id: 'garden', en: '/garden/', es: '/es/jardin/', fr: '/fr/jardin/', ja: '/ja/garden/', de: '/de/garten/' },
   {
     id: 'wildlife',
     en: '/wildlife/',
     es: '/es/fauna-silvestre/',
     fr: '/fr/faune-sauvage/',
-    ja: '/ja/wildlife/',
+    ja: '/ja/wildlife/', de: '/de/tierwelt/',
   },
-  { id: 'hiking', en: '/hiking/', es: '/es/senderismo/', fr: '/fr/randonnee/', ja: '/ja/hiking/' },
+  { id: 'hiking', en: '/hiking/', es: '/es/senderismo/', fr: '/fr/randonnee/', ja: '/ja/hiking/', de: '/de/wandern/' },
   {
     id: 'birdwatching',
     en: '/birdwatching/',
     es: '/es/avistamiento-de-aves/',
     fr: '/fr/observation-des-oiseaux/',
-    ja: '/ja/birdwatching/',
+    ja: '/ja/birdwatching/', de: '/de/vogelbeobachtung/',
   },
   { id: 'journal', en: '/journal/', es: '/es/journal/', fr: '/fr/journal/', ja: '/ja/journal/' },
   // One page per journal section — declared in data/journalSections.ts.
   ...journalSectionPages,
-  { id: 'shop', en: '/shop/', es: '/es/tienda/', fr: '/fr/boutique/', ja: '/ja/shop/' },
+  { id: 'shop', en: '/shop/', es: '/es/tienda/', fr: '/fr/boutique/', ja: '/ja/shop/', de: '/de/hofladen/' },
   {
     id: 'rates-retreats',
     en: '/rates-retreats/',
     es: '/es/tarifas-y-retiros/',
     fr: '/fr/tarifs-et-retraites/',
-    ja: '/ja/rates-retreats/',
+    ja: '/ja/rates-retreats/', de: '/de/preise-und-retreats/',
   },
   {
     id: 'faq',
     en: '/faq/',
     es: '/es/preguntas-frecuentes/',
     fr: '/fr/faq/',
-    ja: '/ja/faq/',
+    ja: '/ja/faq/', de: '/de/faq/',
   },
   {
     id: 'contact',
     en: '/contact/',
     es: '/es/contacto/',
     fr: '/fr/contact/',
-    ja: '/ja/contact/',
+    ja: '/ja/contact/', de: '/de/kontakt/',
   },
   {
     id: 'reserve',
     en: '/reserve/',
     es: '/es/reservar/',
     fr: '/fr/reserver/',
-    ja: '/ja/reserve/',
+    ja: '/ja/reserve/', de: '/de/reservieren/',
   },
   {
     id: 'legal-notice',
     en: '/legal-notice/',
     es: '/es/aviso-legal/',
     fr: '/fr/mentions-legales/',
-    ja: '/ja/legal-notice/',
+    ja: '/ja/legal-notice/', de: '/de/rechtliche-hinweise/',
   },
-  { id: 'cabin-1', en: '/cabin-1/', es: '/es/cabana-1/', fr: '/fr/cabane-1/', ja: '/ja/cabin-1/' },
-  { id: 'cabin-2', en: '/cabin-2/', es: '/es/cabana-2/', fr: '/fr/cabane-2/', ja: '/ja/cabin-2/' },
-  { id: 'cabin-3', en: '/cabin-3/', es: '/es/cabana-3/', fr: '/fr/cabane-3/', ja: '/ja/cabin-3/' },
+  { id: 'cabin-1', en: '/cabin-1/', es: '/es/cabana-1/', fr: '/fr/cabane-1/', ja: '/ja/cabin-1/', de: '/de/huette-1/' },
+  { id: 'cabin-2', en: '/cabin-2/', es: '/es/cabana-2/', fr: '/fr/cabane-2/', ja: '/ja/cabin-2/', de: '/de/huette-2/' },
+  { id: 'cabin-3', en: '/cabin-3/', es: '/es/cabana-3/', fr: '/fr/cabane-3/', ja: '/ja/cabin-3/', de: '/de/huette-3/' },
 ];
 
 const locales = Object.keys(languages) as Locale[];

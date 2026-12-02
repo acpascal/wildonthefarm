@@ -1,0 +1,60 @@
+---
+import { getImage } from 'astro:assets';
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import PhotoGrid from '../../components/PhotoGrid.astro';
+import { img } from '../../lib/images';
+
+const heroImage = img('journal/macadamia/macadamia_permaculture_01.jpg');
+const ogImage = await getImage({ src: heroImage, width: 1200, format: 'webp' });
+
+const gardenPhotos = [
+  { image: heroImage, alt: 'Permakulturterrassen unter den Macadamiabäumen' },
+  { image: img('garden/garden_harvest.jpg'), alt: 'Ein Korb mit frisch geerntetem Gemüse aus dem Garten' },
+  { image: img('garden/garden_artichokes.jpg'), alt: 'Artischocken im Terrassengarten' },
+  { image: img('garden/garden_chard.jpg'), alt: 'Reihen von Mangold im Garten' },
+  { image: img('garden/garden_kale.jpg'), alt: 'Grünkohl in den Terrassenbeeten' },
+  { image: img('garden/garden_rows.jpg'), alt: 'Gemüsereihen im Terrassengarten' },
+  { image: img('garden/garden_terrace_trellis.jpg'), alt: 'Ein Rankgerüst auf einer der Gartenterrassen' },
+  { image: img('garden/garden_peas.jpg'), alt: 'Erbsenranken im Garten' },
+  { image: img('garden/garden_herb_bed.jpg'), alt: 'Ein steingefasstes Kräuterbeet' },
+  { image: img('garden/garden_terraces_flowers.jpg'), alt: 'Blühende Terrassen im Garten' },
+];
+---
+
+<PageLayout locale="de"
+  title="Der Garten | Wild on the Farm, Boquete Cloud Forest Lodge"
+  description="Bio-Terrassengärten bei Wild on the Farm, Boquete: Mangold, Grünkohl, Fenchel, Artischocken und Kräuter, ohne Chemie auf einer Permakulturfarm im Nebelwald Panamas angebaut."
+  path="/de/garten/"
+  image={ogImage.src}
+  pullIntro="Sein Herz schlägt bis zum letzten Puls: Der Garten bewahrt achtzehn Jahre des Ausprobierens und der Erfahrung. Wir nähren den Boden, und der Boden nährt seinerseits die Pflanzen, die ihre Lebenskraft zu Ihnen tragen. Jeder andere Weg schadet Ihrer Gesundheit."
+>
+  <Fragment slot="hero">
+    <PageHero image={heroImage} alt="Permakulturterrassen unter den Macadamiabäumen" eyebrow="Der Garten">
+      Bio, saisonal, wenige Schritte vom Herd.
+    </PageHero>
+  </Fragment>
+
+  <Section label="Aus unserem Garten" heading="Die Terrassen hinter der Küche.">
+    <PhotoGrid items={gardenPhotos} groupId="garden" />
+  </Section>
+
+  <Section label="Auf Permakultur gebaut" heading="Dieselben Grundsätze wie bei den Macadamiabäumen.">
+    <p>
+      Diese Terrassen folgen derselben Philosophie ohne Zukauf wie der Rest der Farm — keine
+      synthetischen Dünger oder Pestizide, nur Kompost, unsere selbst vergorenen Pflanzendünger und
+      achtzehn Jahre Arbeit mit dem Berg statt gegen ihn.
+    </p>
+    <p><a href="/journal/french-visionary-of-boquete/"><strong>Die Permakultur-Geschichte der Farm lesen (Englisch) →</strong></a></p>
+  </Section>
+
+  <Fragment slot="footer">
+    <div class="section-label">Planen Sie Ihren Besuch</div>
+    <h2>Sehen Sie, woher alles kommt.</h2>
+    <div class="contact-list">
+      <a href="/de/kueche/">Die Küche →</a>
+      <a href="/de/farm/">Die Farm →</a>
+    </div>
+  </Fragment>
+</PageLayout>

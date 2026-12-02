@@ -1,0 +1,190 @@
+---
+import { getImage, Image } from 'astro:assets';
+import PageLayout from '../../layouts/PageLayout.astro';
+import PhotoHero from '../../components/PhotoHero.astro';
+import Section from '../../components/Section.astro';
+import Split from '../../components/Split.astro';
+import QuoteSection from '../../components/QuoteSection.astro';
+import { img } from '../../lib/images';
+
+const heroImage = img('home/story.jpg');
+const ogImage = await getImage({ src: heroImage, width: 1200, format: 'webp' });
+
+const houseImage = img('retreats/owners_house.jpg');
+const terracesImage = img('farm/pergola.jpg');
+const harmonyImage = img('story/roof_construction.jpg');
+---
+
+<PageLayout locale="de"
+  title="Unsere Geschichte | Wild on the Farm, Boquete Cloud Forest Lodge"
+  description="Wie der Gründer, der ein Leben lang die Welt bereist hat, an einem Berghang in Boquete landet und achtzehn Jahre lang eine Biofarm aufbaut, bevor er die ersten Gäste empfängt."
+  path="/de/geschichte/"
+  image={ogImage.src}
+  pullIntro="Wild on the Farm entstand aus einer tiefen Reise durch die wildesten Gegenden Panamas. Nach Jahren des Erkundens entdeckte der Gründer dieses unberührte Land — und sah darin den vollkommenen Ort für ein autarkes Refugium, in dem Frieden, Natur und Lebenskunst miteinander im Einklang sind."
+>
+  <Fragment slot="hero">
+    <PhotoHero image={heroImage} alt="Ein in den Hang eingewachsenes Gründach bei Wild on the Farm" eyebrow="Unsere Geschichte">
+      Geboren aus einer Reise durch die Wildnis.
+    </PhotoHero>
+  </Fragment>
+
+  <Section label="Eine Reise zur Harmonie" heading="Die Geschichte hinter dem Mythos">
+    <Split>
+      <div class="split-photo">
+        <Image
+          src={harmonyImage}
+          alt="Bau des Gründachs bei Wild on the Farm, hoch über den Terrassen am Hang"
+          widths={[400, 700, 1000]}
+          sizes="(min-width: 860px) 50vw, 100vw"
+          loading="lazy"
+        />
+      </div>
+      <div>
+        <p>Geboren aus einem verlorenen Kompass, erbaut mit Leidenschaft und Weitblick.</p>
+        <p>
+          Vor zwanzig Jahren streifte ich drei Jahre lang durch die Dschungel und Berge Panamas.
+          Mein Alltag? Eine Hängematte, Nationalparks und der feste Vorsatz, mich absichtlich zu
+          verlieren. Nachdem ich auf meinen Zugvogelbeinen die wilden Winkel der Erde durchwandert
+          hatte, kam ich schließlich dort an — zu Hause …
+        </p>
+        <p>
+          Als ich nach einer ganzen Woche, verirrt im Nationalpark La Amistad, aus dem Nebelwald
+          trat, stieß ich auf dieses Land, seit acht Jahren verlassen. Wo andere nur Dornengestrüpp
+          gesehen hätten, sah ich mein Meisterwerk: den vollkommenen Ort, um mich (endlich!)
+          niederzulassen und ein autarkes Refugium in völligem Einklang mit der Wildnis zu schaffen.
+        </p>
+        <p>
+          Was mich sofort fesselte? Das Mikroklima. Eine fast klösterliche Ruhe, vom Dschungel
+          umhüllt, und dennoch ein grandioses Schauspiel: der weite Blick auf den Volcán Barú und
+          das unaufhörliche Ballett der Wolken. Das Land war unberührt, und mein Geist war bereit,
+          eine neue Art zu leben auszuprobieren.
+        </p>
+        <p>
+          Ich hatte Zeit vor mir, die nötigen Mittel, denn ich hatte gerade mein kleines Hotel mit
+          Tauchschule auf Roatán verkauft, und eine wilde Lust, die Kunst, auf dem Gipfel zu
+          leben, neu zu erfinden.
+        </p>
+        <p>— Der Gründer, Wild on the Farm</p>
+      </div>
+    </Split>
+  </Section>
+
+  <Section label="Wie ich diesen Berg fand" heading="Die Kunst, die Tropen zu zähmen">
+    <Split>
+      <div class="split-photo">
+        <Image
+          src={houseImage}
+          alt="Das ursprüngliche Haus auf dem Grundstück, aus dem Wild on the Farm werden sollte"
+          widths={[400, 700, 1000]}
+          sizes="(min-width: 860px) 50vw, 100vw"
+          loading="lazy"
+        />
+      </div>
+      <div>
+        <p>
+          In den Tropen zu leben ist ein Handwerk. Und nach einigen Jahrzehnten Praxis darf ich
+          wohl sagen, dass ich mein Diplom verdient habe.
+        </p>
+        <p>
+          Meine erste Lektion begann in den Siebzigerjahren in Afrika. Drei Jahre unter Jägern und
+          Sammlern, in denen ich meine Jugend in traditionellen Hütten verschliss, bei einer Hitze,
+          die selbst den gesunden Menschenverstand zum Schmelzen brachte. Wegen übermäßiger
+          Anpassung an das Primitive von diesem Kontinent ausgespuckt, fand ich mich wieder auf der
+          Straße und jagte von Chicoutimi im Norden Kanadas bis an die äußersten Enden Patagoniens.
+          Es war ein Lateinamerika auf Abruf, zerrissen von Bürgerkriegen und Diktaturen, noch
+          unberührt vom Tourismus, aber pulsierend von bewahrten Traditionen und indigenen Kulturen.
+        </p>
+        <p>
+          Jahrelang habe ich jede Wunde und jede Schönheit dieses Kontinents ergründet. Ich lebte
+          an einsamen Stränden in Mexiko; ich teilte den Alltag der Lacandonen und der Shuar im
+          ecuadorianischen Amazonasgebiet. Dort, auf dem Río Napo, wurde ich 1981 an der
+          peruanischen Grenze wegen Spionage verhaftet, mitten in einem absurden lokalen Krieg um
+          ein paar Tropfen Öl. Dann kamen die Jahre der Kunst und des Handwerks, geprägt von
+          Vorstößen auf den peruanischen Altiplano, während der Leuchtende Pfad das Land ausbluten
+          ließ; damals reiste ich unter den Planen der Lastwagen versteckt, um nach San Pedro de
+          Cajas zu gelangen. Ich durchquerte Patagonien allein, mit Wasser beladen, ohne Kompass,
+          und sammelte eine Reihe gefährlicher Dummheiten, um zu galanten Rendezvous in Pinochets
+          Chile zu eilen. Später ließ ich mich am Atitlán-See nieder, gefesselt von der wunderbaren
+          Kultur der Kaqchikel in Guatemala. Ich begeisterte mich für ihre Weberinnen und Weber und
+          ihre Huipiles, jene traditionellen Gewänder, die jede Gemeinschaft einst mit Stolz trug,
+          bevor die Altkleider westlicher Wohltätigkeit dieses tausendjährige Können zugrunde
+          richteten.
+        </p>
+        <p>
+          Meine Weltreise durch die Tropen lehrte mich eine grundlegende Wahrheit: Um sie wirklich
+          zu schätzen, muss man in die Höhe gehen. Erst in der Frische der Höhenlage werden die
+          Tropen vollkommen. Heute, angesichts der kulturellen Vorherrschaft einer allzu zugänglich
+          und tödlich langweilig gewordenen Welt, habe ich mich entschieden, mich in eine schwer
+          erreichbare Falte der Erde zurückzuziehen. Die holprige Piste, die hier heraufführt, mag
+          wie eine Attraktion in Disney World aussehen, doch sie ist der einzige Weg in die
+          Abgeschiedenheit, um das Wissen eines Lebens zu erproben und am Gipfel eines Daseins ohne
+          Ketten ein wenig Harmonie zu schaffen …
+        </p>
+        <p>Willkommen in meinem letzten, vollkommenen Paradies.</p>
+        <p>— Der Gründer, Wild on the Farm</p>
+      </div>
+    </Split>
+  </Section>
+
+  <Section label="Bewusst langsam gebaut" heading="Ein Manifest für die langsame Zeit">
+    <Split reverse>
+      <div class="split-photo">
+        <Image
+          src={terracesImage}
+          alt="Eine Pergola auf den Terrassen von Wild on the Farm"
+          widths={[400, 700, 1000]}
+          sizes="(min-width: 860px) 50vw, 100vw"
+          loading="lazy"
+        />
+      </div>
+      <div>
+        <p>
+          Was folgte, war keine Renovierung. Es war die Geburt einer Landschaft, Terrasse um
+          Terrasse geformt.
+        </p>
+        <p>
+          Bäume zu pflanzen im vollen Wissen, dass die Zeit vergeht, heißt, die schönste aller
+          Lektionen zu empfangen: die der Beharrlichkeit. Der schnelle Gewinn ist nur die Leere
+          einer flüchtigen Epoche, ein Wettlauf ohne Substanz und ohne Freude, der nichts
+          hervorbringt als Menschen, denen der Sinn abhandengekommen ist. In Zeiten der Klimakrise
+          und ihrer angekündigten Katastrophen habe ich auf die Langsamkeit gesetzt. Lieber forme
+          ich mit den Jahren die Schönheit einer Landschaft, lasse gesunde Nahrung wachsen, indem
+          ich zuerst die Erde nähre, und pflege die Harmonie mit dieser wilden Welt, mit der ich
+          das Geheimnis des Lebens teile. Genau diese Philosophie halte ich wie einen Spiegel
+          denen entgegen, die sich für die Dauer eines Aufenthalts mit uns zurückziehen.
+        </p>
+        <p>
+          Hier wurden die Solarpaneele installiert, lange bevor es jemanden zu beleuchten gab. Die
+          Macadamiabäume wurden in der Gewissheit gepflanzt, dass sie fünfzehn Jahre lang keine
+          einzige Frucht tragen würden. Schafe und Hühner nahmen das Land in Besitz, um den Boden
+          zu bearbeiten, Jahre bevor es auch nur einen Gästetisch zu decken gab. Dies ist das Werk
+          eines Bauernlebens, das Vermächtnis geduldig gereiften Wissens und Könnens.
+        </p>
+        <p>
+          Erst 2025, achtzehn Jahre nach dem allerersten Spatenstich, öffneten unsere drei
+          handgefertigten Hütten endlich ihre Türen. An den Hang geschmiegt, wurden sie mit
+          derselben hartnäckigen Geduld gebaut wie alles andere hier: im Einvernehmen mit der Zeit
+          statt unter dem Druck eines Termins.
+        </p>
+        <p>— Der Gründer, Wild on the Farm</p>
+      </div>
+    </Split>
+  </Section>
+
+  <QuoteSection cite="— Pascal, Gründer">
+    „Ich wollte keinen Ort bauen, der nur so aussieht, als gehöre er an diesen Berg. Ich wollte
+    einen bauen, der wirklich dazugehört — und das hieß, dass zuerst die Farm kommt und dann die
+    Gäste.“
+  </QuoteSection>
+
+  <Fragment slot="footer">
+    <div class="section-label">Weiter entdecken</div>
+    <h2>Entdecken Sie, was diese Geduld erschaffen hat.</h2>
+    <p>Achtzehn Jahre Landwirtschaft, drei Hütten und eine Küche, die wenige Schritte vor der Tür beginnt.</p>
+    <div class="contact-list">
+      <a href="/de/farm/">Die Farm →</a>
+      <a href="/de/lodge/">Die Lodge →</a>
+      <a href="/de/kueche/">Die Küche →</a>
+    </div>
+  </Fragment>
+</PageLayout>

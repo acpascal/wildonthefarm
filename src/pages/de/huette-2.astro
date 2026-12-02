@@ -1,0 +1,76 @@
+---
+import { getImage } from 'astro:assets';
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import PhotoGrid from '../../components/PhotoGrid.astro';
+import { img } from '../../lib/images';
+
+const heroImage = img('cabin2/hero.jpg');
+const ogImage = await getImage({ src: heroImage, width: 1200, format: 'webp' });
+
+const photos = [
+  { image: heroImage, alt: 'Hütte Kolibri auf Stelzen über dem Tal' },
+  { image: img('cabin2/gallery_1.jpg'), alt: 'Innenraum der Hütte Kolibri' },
+  { image: img('cabin2/gallery_2.jpg'), alt: 'Balkon der Hütte Kolibri mit Talblick' },
+  { image: img('cabin2/gallery_3.jpg'), alt: 'Schlafzimmer der Hütte Kolibri' },
+  { image: img('cabin2/gallery_4.jpg'), alt: 'Bad der Hütte Kolibri' },
+  { image: img('cabin2/gallery_5.jpg'), alt: 'Blick von der Hütte Kolibri über das Chiriquí-Tal' },
+  { image: img('cabin2/gallery_6.jpg'), alt: 'Außendetail der Hütte Kolibri' },
+  { image: img('cabin2/gallery_7.jpg'), alt: 'Holzterrasse der Hütte Kolibri' },
+];
+
+const amenities = [
+  'Eigenes Bad',
+  'Begehbare Dusche mit Blattfliesen',
+  'Hochwertige Betten',
+  'Privater Balkon',
+  'Blick ins Tal und auf den Volcán Barú',
+  'Auf Stelzen gebaut',
+  'Bewusst ohne WLAN und Fernseher',
+];
+---
+
+<PageLayout locale="de"
+  title="Hütte Kolibri | Wild on the Farm, Boquete Cloud Forest Lodge"
+  description="Hütte Kolibri bei Wild on the Farm: auf Stelzen über dem Hang, mit weitem Blick über das Chiriquí-Tal vom Bett, vom Balkon und von der Dusche aus."
+  path="/de/huette-2/"
+  image={ogImage.src}
+  pullIntro="Wer diese Hütte betritt, dem bleibt angesichts ihrer Stimmung und ihrer einzigartigen Aussicht nur ein staunendes „Wow!“. Dies ist die Hütte, um dem Ballett der Wolken zu folgen und mit den Sternen zu tanzen …"
+>
+  <Fragment slot="hero">
+    <PageHero image={heroImage} alt="Hütte Kolibri auf Stelzen über dem Tal" eyebrow="Übernachten — Hütte Kolibri">
+      Zwischen Himmel und Erde schwebend.
+    </PageHero>
+  </Fragment>
+
+  <Section label="Jeder Winkel" heading="Die ganze Hütte Kolibri.">
+    <PhotoGrid items={photos} groupId="cabin-2" />
+    <div class="amenity-list centered">
+      {amenities.map((item) => <span>{item}</span>)}
+    </div>
+  </Section>
+
+  <Section label="Aufenthalt buchen">
+    <div id="apartmentIframeAll">
+      <script is:inline type="text/javascript" src="https://login.smoobu.com/js/Settings/BookingToolIframe.js"></script>
+      <script is:inline>
+        BookingToolIframe.initialize({
+          url: 'https://login.smoobu.com/de/booking-tool/iframe/1880246',
+          baseUrl: 'https://login.smoobu.com',
+          target: '#apartmentIframeAll',
+        });
+      </script>
+    </div>
+  </Section>
+
+  <Fragment slot="footer">
+    <div class="section-label">Vergleichen</div>
+    <h2>Die anderen Hütten ansehen.</h2>
+    <div class="contact-list">
+      <a href="/de/lodge/">Alle Hütten →</a>
+      <a href="/de/huette-1/">Hütte Quetzal →</a>
+      <a href="/de/huette-3/">Hütte Jaguar →</a>
+    </div>
+  </Fragment>
+</PageLayout>

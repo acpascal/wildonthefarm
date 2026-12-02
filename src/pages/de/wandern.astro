@@ -1,0 +1,259 @@
+---
+import { getImage, Image } from 'astro:assets';
+import PageLayout from '../../layouts/PageLayout.astro';
+import PhotoHero from '../../components/PhotoHero.astro';
+import Section from '../../components/Section.astro';
+import Split from '../../components/Split.astro';
+import PhotoGrid from '../../components/PhotoGrid.astro';
+import NoteBox from '../../components/NoteBox.astro';
+import HikeBooking from '../../components/HikeBooking.astro';
+import { amistadWildCrossing, cloudForestWaterfall, farmTourCloudForest, type HikeOption } from '../../data/guidedHikes';
+import { business } from '../../data/business';
+import { img } from '../../lib/images';
+import type { PhotoItem } from '../../lib/photos';
+
+const heroImage = img('hiking/hero.jpg');
+const ogImage = await getImage({ src: heroImage, width: 1200, format: 'webp' });
+
+const amenities = [
+  'Mit oder ohne Guide',
+  'Direkter Zugang zum Nationalpark Amistad',
+  'Ursprünglicher Nebelwald',
+  'Affen & Vögel am Weg',
+  'Feste Wanderschuhe empfohlen',
+];
+
+const amistadFacts = ["Für erfahrene Wanderer", "Rund 11 km", "Höhenmeter: 850 m", "Start: Pianista, 1.268 m", "Höchster Punkt: 1.918 m", "Ziel: Wild on the Farm, 1.730 m", "Guide vorgeschrieben", "2 bis 6 Personen", "Gourmet-Picknick inklusive", "Rückfahrt nach Boquete", "Unfallversicherung erforderlich"];
+
+const waterfallFacts = ["Mittelschwer", "Rund 6,5 km", "Höhenmeter: 400 m", "Start: Camino del Español", "Höchster Punkt: 1.918 m", "Steile Hänge", "2 bis 6 Personen", "Montag und Donnerstag", "Gourmet-Picknick inklusive"];
+
+const farmTourFacts = ["Für alle Wanderer", "Rund 4 Stunden", "Höhenmeter: 200 m", "Start: unterer Teil der Farm, 1.700 m", "Höchster Punkt: 1.918 m", "Steile Hänge", "2 bis 6 Personen", "Freitag", "Mahlzeit auf Wunsch"];
+
+// The booking form's three hikes, in the order of the sections above it.
+const hikeOptions: HikeOption[] = [
+  { hike: amistadWildCrossing, title: 'Amistad Wild Crossing', level: "Für erfahrene Wanderer", details: ["11 km · 850 Höhenmeter", "Sonntag und Mittwoch, 8 Uhr", "Start in El Pianista · Gourmet-Picknick inklusive"] },
+  { hike: cloudForestWaterfall, title: 'Cloud Forest and Waterfall', level: "Mittelschwer", details: ["6,5 km · 400 Höhenmeter", "Montag und Donnerstag, 9 Uhr", "Start am Camino del Español · Gourmet-Picknick inklusive"] },
+  { hike: farmTourCloudForest, title: 'Farm Tour and Cloud Forest', level: "Für alle Wanderer", details: ["Rund 4 Std. · 200 Höhenmeter", "Freitag, 9 Uhr", "Start im unteren Teil der Farm · Mahlzeit auf Wunsch"] },
+];
+
+const amistadMaps = [
+  { image: img('hiking/amistad-wild-crossing-map.webp'), alt: 'Karte der Route Amistad Wild Crossing von Pianista zu Wild on the Farm' },
+  { image: img('hiking/amistad-wild-crossing-relief.webp'), alt: 'Reliefansicht der Route Amistad Wild Crossing durch den Wald' },
+];
+
+const waterfallMaps = [{ image: img('hiking/cloud-forest-waterfall-map.webp'), alt: 'Karte der Rundtour Cloud Forest and Waterfall, vom Camino del Español zu den Graten oberhalb von Wild on the Farm' }];
+
+const farmTourMaps = [
+  { image: img('hiking/farm-tour-cloud-forest-relief.webp'), alt: 'Reliefansicht der Rundtour Farm Tour and Cloud Forest oberhalb der Farm' },
+  { image: img('hiking/farm-tour-cloud-forest-above.webp'), alt: 'Die Rundtour Farm Tour and Cloud Forest von oben, von der Farm in den Nebelwald' },
+];
+
+const trailPhotos: PhotoItem[] = [
+  { image: img('hiking/video-poster-en.jpg'), alt: 'Video: eine vierstündige Wanderung ab Wild on the Farm', size: 'tall', video: '/videos/hike-4h-en.mp4' },
+  { image: img('hiking/gallery_24.jpg'), alt: 'Ein Wasserfall stürzt in ein Becken, gerahmt von Farnen und Moos', size: 'lg' },
+  { image: img('hiking/gallery_03.jpg'), alt: 'Ein schmaler Pfad durch dichten Nebelwald', size: 'tall' },
+  { image: img('hiking/gallery_01.jpg'), alt: 'Der Pfad führt in den Nebelwald', size: 'lg' },
+  { image: img('hiking/gallery_32.jpg'), alt: 'An einem wilden Pfifferling riechen, am Weg gefunden', size: 'tall' },
+  { image: img('hiking/gallery_36.jpg'), alt: 'Ein Guide zwischen riesigen bemoosten Bäumen im Nebel', size: 'lg' },
+  { image: img('hiking/gallery_47.jpg'), alt: 'Eine Familie steigt einen steilen Waldpfad hinab', size: 'tall' },
+  { image: img('hiking/gallery_02.jpg'), alt: 'Moosbedeckte Bäume am Weg' },
+  { image: img('hiking/gallery_07.jpg'), alt: 'Ein nebliger Abschnitt des Wanderwegs', size: 'lg' },
+  { image: img('hiking/gallery_39.jpg'), alt: 'Riesige glänzende Blätter im Unterholz des Nebelwaldes' },
+  { image: img('hiking/gallery_43.jpg'), alt: 'Der Hofhund führt durch den nebligen Wald voran', size: 'lg' },
+  { image: img('hiking/gallery_05.jpg'), alt: 'Blick vom Weg über das Kronendach', size: 'wide' },
+  { image: img('hiking/gallery_09.jpg'), alt: 'Der Pfad schlängelt sich durch den Wald', size: 'tall' },
+  { image: img('hiking/gallery_51.jpg'), alt: 'Ein Wanderer auf einem umgestürzten Stamm blickt über den bewaldeten Grat', size: 'tall' },
+  { image: img('hiking/gallery_37.jpg'), alt: 'Ein Wanderer steigt an einem bemoosten Stamm vorbei' },
+  { image: img('hiking/gallery_04.jpg'), alt: 'Farne und Unterholz am Weg' },
+  { image: img('hiking/gallery_12.jpg'), alt: 'Weiter Blick über den Wald vom Weg aus', size: 'wide' },
+  { image: img('hiking/gallery_41.jpg'), alt: 'Der Guide geht mit seinem Stock voran, der Hund dicht dahinter' },
+  { image: img('hiking/gallery_06.jpg'), alt: 'Sonnenlicht fällt durch den Nebelwald' },
+  { image: img('hiking/gallery_14.jpg'), alt: 'Der Pfad unter dem Blätterdach', size: 'lg' },
+  { image: img('hiking/gallery_46.jpg'), alt: 'Ein Wanderer zwischen zwei gewaltigen Stämmen', size: 'lg' },
+  { image: img('hiking/gallery_15.jpg'), alt: 'Ein steiler Abschnitt des Wanderwegs' },
+  { image: img('hiking/gallery_16.jpg'), alt: 'Baumfarne am Weg', size: 'tall' },
+  { image: img('hiking/gallery_11.jpg'), alt: 'Ein stiller Abschnitt des Nebelwaldpfads' },
+  { image: img('hiking/gallery_49.jpg'), alt: 'Ein mächtiger Stamm und hängende Lianen im Nebel', size: 'wide' },
+  { image: img('hiking/gallery_44.jpg'), alt: 'Der Guide lächelt zwischen den Baumfarnen' },
+  { image: img('hiking/gallery_17.jpg'), alt: 'Eine Bachquerung am Weg' },
+  { image: img('wildlife/mantled_howler_monkey.jpg'), alt: 'Ein Mantelbrüllaffe am Weg' },
+  { image: img('hiking/gallery_18.jpg'), alt: 'Blick vom Weg über das Hochland von Chiriquí', size: 'wide' },
+  { image: img('hiking/gallery_40.jpg'), alt: 'Ein Wanderer steigt durch Farne einen steilen Hang hinauf', size: 'tall' },
+  { image: img('hiking/gallery_50.jpg'), alt: 'Ein Wanderer, winzig zwischen hohen Bäumen im dichten Nebel', size: 'lg' },
+  { image: img('hiking/gallery_19.jpg'), alt: 'Dichtes Unterholz am Weg' },
+  { image: img('hiking/gallery_08.jpg'), alt: 'Bromelien auf einem Baum am Weg' },
+  { image: img('hiking/gallery_21.jpg'), alt: 'Ein bemooster Baumstamm am Weg', size: 'tall' },
+  { image: img('hiking/gallery_22.jpg'), alt: 'Der Pfad führt tiefer in den Nebelwald', size: 'lg' },
+  { image: img('hiking/gallery_13.jpg'), alt: 'Moos und Epiphyten auf einem Ast am Weg' },
+  { image: img('hiking/gallery_23.jpg'), alt: 'Ein Wanderer vor einem Wasserfall tief im Nebelwald', size: 'tall' },
+  { image: img('hiking/gallery_48.jpg'), alt: 'Eine Familie lacht beim Abstieg, das Jüngste in der Trage', size: 'tall' },
+  { image: img('hiking/gallery_20.jpg'), alt: 'Der Pfad verschwindet im Nebel' },
+  { image: img('hiking/gallery_30.jpg'), alt: 'Gekräuselter orangefarbener Baumpilz auf einem bemoosten Stamm', size: 'tall' },
+  { image: img('hiking/gallery_25.jpg'), alt: 'Wanderer rasten an einem Aussichtspunkt über den bewaldeten Graten', size: 'wide' },
+  { image: img('hiking/gallery_38.jpg'), alt: 'Ein Wanderer kämpft sich durch dichtes, nasses Unterholz' },
+  { image: img('hiking/gallery_27.jpg'), alt: 'Wanderer zwischen hohen Bäumen und hängenden Lianen', size: 'tall' },
+  { image: img('hiking/gallery_42.jpg'), alt: 'Ein Wanderer klettert über einen bemoosten umgestürzten Stamm' },
+  { image: img('hiking/gallery_10.jpg'), alt: 'Baumwurzeln queren den Pfad' },
+  { image: img('hiking/gallery_33.jpg'), alt: 'Eine tiefrosa Blüte im Unterholz des Nebelwaldes', size: 'tall' },
+  { image: img('hiking/gallery_29.jpg'), alt: 'Ein Wanderer klettert über einen schlammigen, wurzeligen Abschnitt' },
+  { image: img('hiking/gallery_31.jpg'), alt: 'Ein Wanderer mit rotem Rucksack zwischen Farnen und Moosbärten' },
+  { image: img('hiking/gallery_28.jpg'), alt: 'Wanderer steigen einen steilen Pfad unter moosbehangenen Bäumen hinauf', size: 'tall' },
+  { image: img('hiking/gallery_45.jpg'), alt: 'Arme, zum Kronendach des Nebelwaldes erhoben' },
+  { image: img('hiking/gallery_52.jpg'), alt: 'Eine Familie zwischen den Baumfarnen, ein Kleinkind in der Trage' },
+  { image: img('hiking/gallery_35.jpg'), alt: 'Büschel weißer Wildpilze im Gras am Weg', size: 'wide' },
+  { image: img('hiking/gallery_34.jpg'), alt: 'Ein Wanderer kriecht unter einem Baum hindurch, der quer über dem Weg liegt', size: 'tall' },
+];
+---
+
+<PageLayout locale="de"
+  title="Geführte Wanderungen in Boquete, Panama | Wild on the Farm, Boquete Cloud Forest Lodge"
+  description="Geführte Wanderungen in Boquete ab 50 $: Nebelwald, Wasserfall und eine wilde Durchquerung des Nationalparks La Amistad. 2 bis 6 Personen, online buchen."
+  path="/de/wandern/"
+  image={ogImage.src}
+  pullIntro="Wandern im Nebelwald von Boquete, fern vom Trubel. Kein Shuttle, kein Parkplatz am Einstieg — nur ein Gatter, und dann Moos, Nebel und die Geräusche eines erwachenden Waldes."
+>
+  <Fragment slot="hero">
+    <PhotoHero image={heroImage} alt="Wandern im Nebelwald bei Wild on the Farm" eyebrow="Geführte Wanderungen — Nationalpark La Amistad, Boquete">
+      Wandern in Boquete: Wege, die in den Wolken enden.
+    </PhotoHero>
+  </Fragment>
+
+  <Section label="Unterwegs" heading="Wodurch Sie wandern.">
+    <Split>
+      <div>
+        <p>
+          Die Wege führen hinauf durch ursprünglichen Nebelwald — moosumhüllte Stämme, Bromelien,
+          Baumfarne — in einer Stille, in der jeder ferne Ruf und jedes Rascheln im Kronendach
+          unüberhörbar wird. Kapuzineraffen und Mantelbrüllaffen ziehen durch dasselbe Gebiet und
+          sind oft direkt über den Köpfen zu sehen.
+        </p>
+      </div>
+      <div>
+        <div class="amenity-list">
+          {amenities.map((item) => <span>{item}</span>)}
+        </div>
+      </div>
+    </Split>
+    <p><a href="/journal/hiking-in-boquete/"><strong>Die Wege von Boquete, ihre Geschichte und unsere Karte (Englisch) →</strong></a></p>
+  </Section>
+
+  <Section label="Für erfahrene Wanderer" heading="Amistad Wild Crossing: geführte Wanderung über 11 km.">
+    <Split>
+      <div>
+        <p>
+          Unsere anspruchsvollste Durchquerung: eine Wanderung durch Berg- und Dschungelgelände, rund 11 Kilometer vom Pianista-Tal bis zu Wild on the Farm, durch einen wilden, bergigen Teil des Nationalparks La Amistad. Den Weg erahnt man mehr, als dass man ihm folgt — umgestürzte Bäume zum Überklettern, Flüsse zum Durchqueren, 850 Höhenmeter im Aufstieg.
+        </p>
+        <p>
+          Der Wald ist wunderschön und wechselt ständig seine Stimmung, bis hin zu den windgepeitschten Graten am Ende. Dies ist das Revier von Tapir, Pekari, Affen, Hirsch, Ozelot, Puma und Jaguar — und des Quetzals.
+        </p>
+        <p>
+          <strong>Mitzubringen:</strong> sehr gute Wanderschuhe oder -stiefel, eine Fleecejacke, Regen- und Windschutz, ein kleiner leichter Rucksack und mindestens ein Liter Wasser. Das Gourmet-Picknick ist inklusive.
+        </p>
+      </div>
+      <div>
+        <div class="amenity-list">
+          {amistadFacts.map((item) => <span>{item}</span>)}
+        </div>
+      </div>
+    </Split>
+    <NoteBox>
+      <p>
+        Die Route ist nicht markiert und nur mit Guide begehbar, in Gruppen von höchstens 6 Personen. Die Rückfahrt nach Boquete erfolgt mit dem Auto ab Wild on the Farm.
+      </p>
+      <p>
+        Vor dem Start wird ein Haftungsausschluss unterschrieben: Jede teilnehmende Person muss eine Versicherung haben, die sie bei einem Wanderunfall absichert.
+      </p>
+    </NoteBox>
+    <a class="btn btn-normal btn-spaced" href={`?randonnee=${amistadWildCrossing.slug}#reserver`}>Diese Tour buchen</a>
+    {amistadMaps.map((map, i) => (
+      <div class="wide-photo" id={i === 0 ? 'amistad-map' : undefined}>
+        <Image src={map.image} alt={map.alt} widths={[480, 900, 1600, 2000]} sizes="100vw" />
+      </div>
+    ))}
+  </Section>
+
+  <Section label="Mittelschwer" heading="Cloud Forest and Waterfall: geführte Wanderung über 6,5 km.">
+    <Split>
+      <div>
+        <p>
+          Eine Rundtour von 6,5 Kilometern durch Berggelände, Start am Camino del Español: Nebelwald, Wasserfall und herrliche Grate. Die Hänge sind steil, mit 400 Höhenmetern bis auf 1.918 Meter.
+        </p>
+        <p>
+          <strong>Mitzubringen:</strong> sehr gute Wanderschuhe oder -stiefel, eine Fleecejacke, Regen- und Windschutz, ein kleiner leichter Rucksack und mindestens ein Liter Wasser. Das Gourmet-Picknick ist inklusive.
+        </p>
+      </div>
+      <div>
+        <div class="amenity-list">
+          {waterfallFacts.map((item) => <span>{item}</span>)}
+        </div>
+      </div>
+    </Split>
+    <a class="btn btn-normal btn-spaced" href={`?randonnee=${cloudForestWaterfall.slug}#reserver`}>Diese Tour buchen</a>
+    {waterfallMaps.map((map) => (
+      <div class="wide-photo">
+        <Image src={map.image} alt={map.alt} widths={[480, 900, 1600, 2000]} sizes="100vw" />
+      </div>
+    ))}
+  </Section>
+
+  <Section label="Für alle Wanderer" heading="Farm Tour and Cloud Forest: geführte Wanderung von 4 Stunden.">
+    <Split>
+      <div>
+        <p>
+          Eine Rundtour von rund 4 Stunden ab dem unteren Teil der Farm: hinauf in den Nebelwald, einen wunderschönen Wald, dann Wild on the Farm kennenlernen. Die Hänge sind steil: 200 Höhenmeter, von 1.700 auf 1.918 Meter.
+        </p>
+        <p>
+          Auf der Farm: die Macadamiaplantage, die Tiere und eine Einführung in die Permakultur. Eine Mahlzeit kann gegen Aufpreis dazugebucht werden.
+        </p>
+      </div>
+      <div>
+        <div class="amenity-list">
+          {farmTourFacts.map((item) => <span>{item}</span>)}
+        </div>
+      </div>
+    </Split>
+    <a class="btn btn-normal btn-spaced" href={`?randonnee=${farmTourCloudForest.slug}#reserver`}>Diese Tour buchen</a>
+    {farmTourMaps.map((map) => (
+      <div class="wide-photo">
+        <Image src={map.image} alt={map.alt} widths={[480, 900, 1600, 2000]} sizes="100vw" />
+      </div>
+    ))}
+  </Section>
+
+  <Section label="Buchen" heading="Buchen Sie Ihre geführte Wanderung in Boquete." id="reserver">
+    <p>
+      Drei Schritte: die Wanderung, der Monat, dann der Tag. Anschließend sendet jede teilnehmende Person ihre eigene Buchung. In diesem Schritt ist nichts zu zahlen: Wir erhalten Ihre Buchung und senden Ihnen dann per E-Mail den Zahlungslink für Ihre Anzahlung.
+    </p>
+    <NoteBox>
+      <p>
+        Zahlung: Nach Ihrer Buchung senden wir Ihnen per E-Mail den PayPal-Link für die Anzahlung von 50 %; die restlichen 50 % sind vor Beginn der Wanderung fällig. Stornierung: keine Rückerstattung innerhalb von {amistadWildCrossing.noRefundDays} Tagen vor dem Termin. Ein Termin findet ab {amistadWildCrossing.minPeople} angemeldeten Personen statt.
+      </p>
+      <p>
+        Jede teilnehmende Person füllt ihr eigenes Formular aus und leistet ihre eigene Anzahlung. Zu Beginn der Wanderung unterschreibt jede Person ihr Formular und den Haftungsausschluss.
+      </p>
+      <p>
+        Müssen wir den Ausflug wegen extremen Wetters absagen: volle Rückerstattung oder Verschiebung auf den nächsten Termin.
+      </p>
+      <p>
+        Schon eine Gruppe von {amistadWildCrossing.maxPeople} Personen? Wir können einen weiteren Tag für Sie öffnen. Schreiben Sie uns per{' '}
+        <a href={business.whatsappHref}>WhatsApp an {business.phone}</a> oder an{' '}
+        <a href={`mailto:${business.email}`}>{business.email}</a>.
+      </p>
+    </NoteBox>
+    <HikeBooking options={hikeOptions} locale="de" />
+  </Section>
+
+  <Section label="Im Gelände" heading="Ein Wald, dem man am besten zu Fuß begegnet.">
+    <PhotoGrid items={trailPhotos} groupId="hiking" variant="varied" />
+  </Section>
+
+  <Fragment slot="footer">
+    <div class="section-label">Dazu passt</div>
+    <h2>Die frühen Morgen gehören den Vögeln.</h2>
+    <p>Viele Gäste verbinden eine Vogelbeobachtung im Morgengrauen mit einer längeren Wanderung später am Tag.</p>
+    <div class="contact-list">
+      <a href="/de/vogelbeobachtung/">Vogelbeobachtung →</a>
+      <a href="/de/farm/">Zurück zur Farm →</a>
+    </div>
+  </Fragment>
+</PageLayout>

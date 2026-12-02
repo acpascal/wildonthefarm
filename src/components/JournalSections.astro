@@ -3,7 +3,7 @@ import Section from './Section.astro';
 import CardGrid from './CardGrid.astro';
 import TextCard from './TextCard.astro';
 import { getJournal, groupBySection, journalHref, slugFromId } from '../lib/journal';
-import { defaultLocale, type Locale } from '../i18n/ui';
+import { defaultLocale, type JournalLocale as Locale } from '../i18n/ui';
 import { JOURNAL_PREVIEW_COUNT, journalSections, journalSectionHref, journalUi } from '../data/journalSections';
 
 interface Props {

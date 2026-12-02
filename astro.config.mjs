@@ -10,7 +10,7 @@ export default defineConfig({
   build: { format: 'directory' },
 
   i18n: {
-    locales: ['en', 'es', 'fr', 'ja'],
+    locales: ['en', 'es', 'fr', 'de', 'ja'],
     defaultLocale: 'en',
     routing: { prefixDefaultLocale: false },
   },
@@ -54,7 +54,7 @@ export default defineConfig({
       filter: (page) => !page.includes('/admin/'),
       i18n: {
         defaultLocale: 'en',
-        locales: { en: 'en', es: 'es', fr: 'fr', ja: 'ja' },
+        locales: { en: 'en', es: 'es', fr: 'fr', de: 'de', ja: 'ja' },
       },
     }),
   ],

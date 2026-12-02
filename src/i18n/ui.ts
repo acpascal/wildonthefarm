@@ -2,12 +2,17 @@ export const languages = {
   en: 'English',
   es: 'Español',
   fr: 'Français',
+  de: 'Deutsch',
   ja: '日本語',
 } as const;
 
 export type Locale = keyof typeof languages;
 
 export const defaultLocale: Locale = 'en';
+
+/** The languages the Journal is written in. German has the main pages only for
+ *  now, so its Journal links lead to the English one. */
+export type JournalLocale = Exclude<Locale, 'de'>;
 
 // Chrome strings only — nav, footer, buttons, common UI labels.
 // Page body copy is NOT here; it lives in the page/article files themselves.
@@ -140,6 +145,49 @@ export const ui = {
     'journal.legalNoticeLink': 'Lire nos mentions légales complètes →',
     'medicalDisclaimer':
       "Ces informations sont fournies à titre éducatif uniquement et reflètent des usages traditionnels et communément documentés de cette plante. Elles ne constituent pas un avis médical et ne remplacent pas les conseils d'un professionnel de santé qualifié. Consultez toujours votre médecin avant d'utiliser une plante à des fins médicinales, en particulier en cas de grossesse, d'allaitement ou de prise de médicaments.",
+  },
+  de: {
+    'nav.farmAndStay': 'Entdecken',
+    'nav.theFarm': 'Die Farm',
+    'nav.stay': 'Die Lodge',
+    'nav.kitchen': 'Die Küche',
+    'nav.garden': 'Der Garten',
+    'nav.ourStory': 'Unsere Geschichte',
+    'nav.wildlife': 'Tierwelt & Artenvielfalt',
+    'nav.experience': 'Erleben',
+    'nav.birdwatching': 'Vogelbeobachtung',
+    'nav.hiking': 'Wandern',
+    'nav.journal': 'Journal',
+    'nav.journalAll': 'Alle Artikel (Englisch)',
+    'nav.shop': 'Hofladen',
+    'nav.ratesRetreats': 'Preise & Retreats',
+    'nav.reserve': 'Reservieren',
+    'footer.faq': 'Häufige Fragen',
+    'footer.contact': 'Kontakt',
+    'footer.facebook': 'Facebook',
+    'footer.instagram': 'Instagram',
+    'footer.youtube': 'YouTube',
+    'footer.copyright': '© 2026 Wild on the Farm — Boquete Cloud Forest Lodge, Panama. Alle Rechte vorbehalten.',
+    'footer.legalNotice': 'Rechtliche Hinweise',
+    'lightbox.close': 'Schließen',
+    'lightbox.previous': 'Vorheriges Foto',
+    'lightbox.next': 'Nächstes Foto',
+    'language.switch': 'Sprache',
+    'reserve.defaultHeading': 'Planen Sie Ihre Auszeit in den Wolken.',
+    'reserve.pitch':
+      'Erzählen Sie uns, wann Sie ankommen möchten und wovon Sie träumen — Vogelbeobachtung, eine digitale Auszeit oder einfach die Stille. Wir helfen Ihnen, einen unvergesslichen Aufenthalt zu planen.',
+    'reserve.contactForm': 'Schreiben Sie uns',
+    'reserve.emailSubject': 'Anfrage für einen Aufenthalt — Wild on the Farm',
+    'reserve.emailBody':
+      'Guten Tag,\n\nich möchte gern bei Wild on the Farm übernachten.\n\nZeitraum: vom ___ bis ___\nAnzahl der Gäste:\nNationalität:\nKinder über 12 Jahre:\nGewünschte Aktivitäten:\nBesondere Ernährung:\nAllergien:\n\nVielen Dank,',
+    'journal.continueReading': 'Weiterlesen',
+    'journal.moreFromJournal': 'Mehr aus dem Journal.',
+    'journal.allPosts': 'Alle Beiträge im Journal →',
+    'journal.copyrightNotice':
+      'Dieser Artikel ist © Wild on the Farm, Boquete Cloud Forest Lodge. Alle Rechte vorbehalten — er darf ohne vorherige schriftliche Genehmigung weder vervielfältigt noch erneut veröffentlicht oder weiterverbreitet werden.',
+    'journal.legalNoticeLink': 'Unsere vollständigen rechtlichen Hinweise lesen →',
+    'medicalDisclaimer':
+      'Diese Angaben dienen ausschließlich der Information und geben überlieferte und allgemein dokumentierte Anwendungen dieser Pflanze wieder. Sie sind keine medizinische Beratung und ersetzen nicht den Rat einer qualifizierten medizinischen Fachperson. Fragen Sie immer Ihre Ärztin oder Ihren Arzt, bevor Sie eine Pflanze zu Heilzwecken verwenden, besonders in der Schwangerschaft, in der Stillzeit oder wenn Sie Medikamente einnehmen.',
   },
   ja: {
     'nav.farmAndStay': 'ご案内',
